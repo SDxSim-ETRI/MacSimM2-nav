@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>mujoco_sim_msgs</name>
+  <version>0.1.0</version>
+  <description>
+    MuJoCo 시뮬레이션 제어용 인터페이스. mujoco_ros2_control의 EntityStateServer가 제공하는
+    body 자세 조회/설정 서비스(GetBodyState / SetBodyState)와 그 메시지(BodyState),
+    그리고 SceneStatePublisher가 렌더러 동기화용으로 발행하는 씬 스키마/상태(SceneSchema / SceneState).
+    시뮬레이터 자체와 무관한 순수 인터페이스 패키지다.
+  </description>
+  <maintainer email="sholee@etri.re.kr">SHO.LEE</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>rosidl_default_generators</buildtool_depend>
+
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+
+  <exec_depend>rosidl_default_runtime</exec_depend>
+  <member_of_group>rosidl_interface_packages</member_of_group>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

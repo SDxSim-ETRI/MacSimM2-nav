@@ -1,0 +1,1294 @@
+<mujoco model="HuskyA300+Piper">
+  <compiler angle="radian" />
+  <option gravity="0 0 -9.81" timestep="0.002"/>
+  <default>
+    <default class="husky">
+      <material shininess="0.25" />
+      <joint armature="0.1" damping="1" />
+      <site size="0.001 0.005 0.005" group="4" rgba="0.5 0.5 0.5 0.3" />
+      <general biastype="affine" biasprm="0 -1" />
+      <default class="husky/visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" />
+      </default>
+      <default class="husky/collision">
+        <geom type="mesh" group="4" />
+      </default>
+    </default>
+    <default class="piper">
+      <joint frictionloss="0.3" armature="0.005"/>
+      <position inheritrange="1" forcerange="-100 100"/>
+      <default class="finger">
+        <joint frictionloss="0" type="slide"/>
+        <position forcerange="-10 10"/>
+      </default>
+      <default class="piper/visual">
+        <geom group="2" type="mesh" contype="0" conaffinity="0" density="0"/>
+      </default>
+      <default class="piper/collision">
+        <geom group="4" type="capsule"/>
+      </default>
+    </default>
+  </default>
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" specular="0 0 0" ambient="0.3 0.3 0.3" />
+    <rgba haze="0.15 0.25 0.35 1" rangefinder="0 0 1 0.1" /> 
+    <global azimuth="120" elevation="-20" offwidth="1920" offheight="1080" />
+    <scale contactwidth="0.075" contactheight="0.025" forcewidth="0.05" com="0.05" framewidth="0.01" framelength="0.2" camera="0.05"/>
+    <map znear="0.0001" zfar="50" />
+  </visual>
+
+  <!-- assets for husky -->
+  <asset>
+    <material class="husky" name="black" rgba="0.231 0.231 0.231 1.0"/>
+
+    <material name="husky_yellow" class="husky" rgba="0.8 0.8 0.0 1.0" />
+    <material name="husky_black" class="husky" rgba="0.231 0.231 0.231 1" />
+    <material name="huskyoff_white" rgba="0.901961 0.921569 0.929412 1" />
+    <material name="huskygreen" rgba="0 1 0 1" />
+    <material name="huskylight_blue" rgba="0.039216 0.541176 0.780392 1" />
+    <material name="huskybutton_green" rgba="0.102241 0.571125 0.102242 1" />
+    <material name="huskybutton_red" rgba="0.520996 0.008023 0.013702 1" />
+    <material name="huskybutton_blue" rgba="0.024157 0.445201 0.737911 1" />
+
+    <mesh name="top_plate" file="meshes/a300/attachments/top_plate.obj" />
+    <mesh name="chassis_visual" file="meshes/a300/chassis.obj" />
+    <mesh name="chassis_collision" file="meshes/a300/chassis_collision.stl" />
+    <mesh name="wheel" file="meshes/a300/outdoor.stl"/>
+    <mesh name="bumper_visual" file="meshes/a300/attachments/bumper.obj" />
+    <mesh name="bumper_collision" file="meshes/a300/attachments/bumper_collision.stl" />
+    <mesh name="status_lights_visual" file="meshes/a300/status_lights.obj" />
+    <mesh name="livery" file="meshes/a300/livery.obj" />
+  </asset>
+
+  <!-- assets for ROAS -->
+  <asset>
+    <mesh name="single_frame_base" file="meshes/roas/single_frame_base.stl" />
+    <mesh name="single_frame_base_collision" file="meshes/roas/single_frame_base_collision.stl" />
+    <mesh name="single_frame_structure1" file="meshes/roas/single_frame_structure1_1m.stl" />
+    <mesh name="single_frame_structure1_collision" file="meshes/roas/single_frame_structure1_1m.stl" />
+    <mesh name="single_frame_structure2" file="meshes/roas/single_frame_structure2.stl" />
+    <mesh name="single_frame_structure2_collision" file="meshes/roas/single_frame_structure2_collision.stl" />
+    <mesh name="sick_tim_5xx" file="meshes/sick_scan_xd/sick_tim_5xx.stl" />
+    <mesh name="D435_gripper_mount" file="meshes/roas/D435_gripper_mount.stl" />
+  </asset>
+
+  <!-- assets for piper -->
+  <asset>
+    <mesh name="gripper_base" file="meshes/piper/gripper_base.STL"/>
+
+    <material name="gray_mat" rgba="0.59 0.59 0.59 1"/>
+    <material name="light_gray_mat" rgba="0.98 0.98 0.98 1"/>
+    <material name="light_medium_gray_mat" rgba="0.85 0.85 0.85 1"/>
+    <material name="dark_gray_mat" rgba="0.086 0.086 0.086 1"/>
+    <material name="darker_gray_mat" rgba="0.14 0.14 0.14 1"/>
+    <material name="white_mat" rgba="1 1 1 1"/>
+    <material name="red_mat" rgba="0.82 0.15 0.15 1"/>
+    <material name="black_mat" rgba="0 0 0 1"/>
+    <material name="light_blue" rgba="0.79 0.82 0.93 1"/>
+
+    <mesh file="../agilex_piper/assets/link2_0.obj"/>
+    <mesh file="../agilex_piper/assets/link2_1.obj"/>
+    <mesh file="../agilex_piper/assets/link2_2.obj"/>
+    <mesh file="../agilex_piper/assets/link2_3.obj"/>
+    <mesh file="../agilex_piper/assets/link2_4.obj"/>
+    <mesh file="../agilex_piper/assets/link2_5.obj"/>
+    <mesh file="../agilex_piper/assets/link2_6.obj"/>
+    <mesh file="../agilex_piper/assets/link2_7.obj"/>
+    <mesh file="../agilex_piper/assets/link2_8.obj"/>
+    <mesh file="../agilex_piper/assets/link2_9.obj"/>
+    <mesh file="../agilex_piper/assets/link2_10.obj"/>
+    <mesh file="../agilex_piper/assets/link2_11.obj"/>
+    <mesh file="../agilex_piper/assets/link2_12.obj"/>
+    <mesh file="../agilex_piper/assets/link2_13.obj"/>
+    <mesh file="../agilex_piper/assets/link2_14.obj"/>
+    <mesh file="../agilex_piper/assets/link2_15.obj"/>
+    <mesh file="../agilex_piper/assets/link2_16.obj"/>
+    <mesh file="../agilex_piper/assets/link2_17.obj"/>
+    <mesh file="../agilex_piper/assets/link2_18.obj"/>
+    <mesh file="../agilex_piper/assets/link2_19.obj"/>
+    <mesh file="../agilex_piper/assets/link2_20.obj"/>
+    <mesh file="../agilex_piper/assets/link2_21.obj"/>
+    <mesh file="../agilex_piper/assets/link2_22.obj"/>
+    <mesh file="../agilex_piper/assets/link2_23.obj"/>
+    <mesh file="../agilex_piper/assets/link2_24.obj"/>
+    <mesh file="../agilex_piper/assets/link2_25.obj"/>
+    <mesh file="../agilex_piper/assets/link2_26.obj"/>
+    <mesh file="../agilex_piper/assets/link2_27.obj"/>
+    <mesh file="../agilex_piper/assets/link2_28.obj"/>
+    <mesh file="../agilex_piper/assets/link2_29.obj"/>
+    <mesh file="../agilex_piper/assets/link2_30.obj"/>
+    <mesh file="../agilex_piper/assets/link2_31.obj"/>
+    <mesh file="../agilex_piper/assets/link3_0.obj"/>
+    <mesh file="../agilex_piper/assets/link3_1.obj"/>
+    <mesh file="../agilex_piper/assets/link3_2.obj"/>
+    <mesh file="../agilex_piper/assets/link3_3.obj"/>
+    <mesh file="../agilex_piper/assets/link3_4.obj"/>
+    <mesh file="../agilex_piper/assets/link3_5.obj"/>
+    <mesh file="../agilex_piper/assets/link3_7.obj"/>
+    <mesh file="../agilex_piper/assets/link3_8.obj"/>
+    <mesh file="../agilex_piper/assets/link3_9.obj"/>
+    <mesh file="../agilex_piper/assets/link3_10.obj"/>
+    <mesh file="../agilex_piper/assets/link3_11.obj"/>
+    <mesh file="../agilex_piper/assets/link3_12.obj"/>
+    <mesh file="../agilex_piper/assets/link3_13.obj"/>
+    <mesh file="../agilex_piper/assets/link3_14.obj"/>
+    <mesh file="../agilex_piper/assets/link3_15.obj"/>
+    <mesh file="../agilex_piper/assets/link3_16.obj"/>
+    <mesh file="../agilex_piper/assets/link3_17.obj"/>
+    <mesh file="../agilex_piper/assets/link3_18.obj"/>
+    <mesh file="../agilex_piper/assets/link3_19.obj"/>
+    <mesh file="../agilex_piper/assets/link3_20.obj"/>
+    <mesh file="../agilex_piper/assets/link3_21.obj"/>
+    <mesh file="../agilex_piper/assets/link3_22.obj"/>
+    <mesh file="../agilex_piper/assets/link3_23.obj"/>
+    <mesh file="../agilex_piper/assets/link3_24.obj"/>
+    <mesh file="../agilex_piper/assets/link3_25.obj"/>
+    <mesh file="../agilex_piper/assets/link3_26.obj"/>
+    <mesh file="../agilex_piper/assets/link3_27.obj"/>
+    <mesh file="../agilex_piper/assets/link3_28.obj"/>
+    <mesh file="../agilex_piper/assets/link4_2.obj"/>
+    <mesh file="../agilex_piper/assets/link4_3.obj"/>
+    <mesh file="../agilex_piper/assets/link4_4.obj"/>
+    <mesh file="../agilex_piper/assets/link4_5.obj"/>
+    <mesh file="../agilex_piper/assets/link4_6.obj"/>
+    <mesh file="../agilex_piper/assets/link5_2.obj"/>
+    <mesh file="../agilex_piper/assets/link5_3.obj"/>
+    <mesh file="../agilex_piper/assets/link5_4.obj"/>
+    <mesh file="../agilex_piper/assets/link5_5.obj"/>
+    <mesh file="../agilex_piper/assets/link5_6.obj"/>
+    <mesh file="../agilex_piper/assets/link5_7.obj"/>
+    <mesh file="../agilex_piper/assets/link5_8.obj"/>
+    <mesh name="base_link" file="../agilex_piper/assets/base_link.stl"/>
+    <mesh name="link1" file="../agilex_piper/assets/link1.stl"/>
+    <mesh name="link2" file="../agilex_piper/assets/link2.stl"/>
+    <mesh name="link2_gray" file="../agilex_piper/assets/link2_gray.stl"/>
+    <mesh name="link3" file="../agilex_piper/assets/link3.stl"/>
+    <mesh name="link4" file="../agilex_piper/assets/link4.stl"/>
+    <mesh name="link5" file="../agilex_piper/assets/link5.stl"/>
+    <mesh file="../agilex_piper/assets/link6.stl"/>
+    <mesh file="../agilex_piper/assets/link7.stl"/>
+    <mesh file="../agilex_piper/assets/link8.stl"/>
+  </asset>
+
+  <asset>
+    <mesh name="d435" file="meshes/realsense2/d435.obj" />
+    <mesh name="d435_collision" file="meshes/realsense2/d435_collision.stl" />
+  </asset>
+
+  <worldbody>
+    <!-- birdview 카메라 비활성화 (2026-08-21): 구독자가 없는데도 depth camera 플러그인이
+         1280x720 RGBD 렌더 + 포인트클라우드 생성 + busy-wait 스레드를 돌려 RTF를 깎아먹었다.
+         디버깅용 조감 뷰가 필요하면 아래 주석을 되살리면 된다.
+    <camera name="birdview"
+                pos="0 0 2"
+                euler="0 0 0"
+                mode="targetbody"
+                target="base_link"
+                fovy="60"/>
+    -->
+    <body name="husky-A300" childclass="husky">
+    <!-- <body name="husky-A300" childclass="husky" quat="0.7071 0 0 0.7071">   +y(12시) 방향-->
+    <!-- <body name="husky-A300" childclass="husky" quat="0.7071 0 0 -0.7071">  -y(6시) 방향 -->
+    <!-- <body name="husky-A300" childclass="husky" quat="0 0 0 1">             -x(9시) 방향 -->
+      <inertial pos="0 0 0.1" mass="0.01" diaginertia="0.001 0.001 0.001"/>
+      <joint type="free" stiffness="0" damping="0" frictionloss="0" armature="0" />
+      <body name="base_footprint" pos="0 0 0.1">
+        <body name="base_link" pos="0 0 0">
+          <inertial pos="-0.00065 -0.085 0.062"  mass="46.034" fullinertia="0.6022 1.7386 2.0296 -0.02364 -0.1197 -0.001544"/>
+          <geom class="husky/collision" size="0.4937 0.28545 0.061875" pos="0 0 0.061875" type="box" />
+          <geom class="husky/collision" size="0.39496 0.28545 0.051875" pos="0 0 0.175625" type="box" />
+          <geom class="husky/visual" pos="0 0 0" type="mesh" mesh="top_plate" material="husky_black"/>
+          <geom class="husky/visual" pos="0 0 0" type="mesh" mesh="chassis_visual" material="husky_black"/>
+          <geom class="husky/collision" pos="0 0 0" type="mesh" mesh="chassis_collision" />
+          <geom class="husky/visual" pos="0 0 0" type="mesh" mesh="status_lights_visual"/>
+          <geom class="husky/visual" pos="0 0 0" type="mesh" mesh="livery" material="husky_yellow"/>
+          <geom class="husky/visual" pos="0 0 0.091" quat="0 0 1 0" rgba="0.2 0.2 0.2 1" mesh="bumper_visual" />
+          <geom class="husky/collision" pos="0 0 0.091" quat="0 0 1 0" mesh="bumper_collision" />
+          <geom class="husky/visual" pos="0.05 0 0.091" quat="1 0 0 0" rgba="0.2 0.2 0.2 1" mesh="bumper_visual" />
+          <geom class="husky/collision" pos="0.05 0 0.091" quat="1 0 0 0" mesh="bumper_collision" />
+          <!-- <site name="site" pos="0 0 0" rgba="0.1 0.1 0.9 1" /> -->
+          <site name="base_link"  size = "0.005" rgba = ".1 .1 .9 1" type = "sphere" />
+
+          <body name="front_left_wheel" pos="0.256 0.2854 0.03282">
+            <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="2.637" diaginertia="0.04411 0.02467 0.02467" />
+            <joint name="front_left_wheel" pos="0 0 0" axis="0 1 0" />
+            <geom class="husky/visual" quat="0 0 0 1" material="husky_black" mesh="wheel" />
+            <geom class="husky/collision" size="0.1651 0.05715" quat="0.707107 0.707106 0 0" type="cylinder" friction="0.4 0.005 0.002" />
+          </body>
+          <body name="front_right_wheel" pos="0.256 -0.2854 0.03282">
+            <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="2.637" diaginertia="0.04411 0.02467 0.02467" />
+            <joint name="front_right_wheel" pos="0 0 0" axis="0 1 0" />
+            <geom class="husky/visual" quat="0 0 0 1" material="husky_black" mesh="wheel" />
+            <geom class="husky/collision" size="0.1651 0.05715" quat="0.707107 0.707106 0 0" type="cylinder" friction="0.4 0.005 0.002" />
+          </body>
+          <body name="rear_left_wheel" pos="-0.256 0.2854 0.03282">
+            <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="2.637" diaginertia="0.04411 0.02467 0.02467" />
+            <joint name="rear_left_wheel" pos="0 0 0" axis="0 1 0" />
+            <geom class="husky/visual" quat="0 0 0 1" material="husky_black" mesh="wheel" />
+            <geom class="husky/collision" size="0.1651 0.05715" quat="0.707107 0.707106 0 0" type="cylinder" friction="0.4 0.005 0.002" />
+          </body>
+          <body name="rear_right_wheel" pos="-0.256 -0.2854 0.03282">
+            <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="2.637" diaginertia="0.04411 0.02467 0.02467" />
+            <joint name="rear_right_wheel" pos="0 0 0" axis="0 1 0" />
+            <geom class="husky/visual" quat="0 0 0 1" material="husky_black" mesh="wheel" />
+            <geom class="husky/collision" size="0.1651 0.05715" quat="0.707107 0.707106 0 0" type="cylinder" friction="0.4 0.005 0.002" />
+          </body>
+
+          <body name="single_frame" pos="0 0 0">
+            <geom class="husky/visual" mesh="single_frame_base" material="black" />
+            <geom class="husky/collision" mesh="single_frame_base_collision" type="mesh"/>
+            <geom class="husky/visual" mesh="single_frame_structure1" material="black" />
+            <geom class="husky/collision" mesh="single_frame_structure1_collision" />
+            <geom class="husky/visual" mesh="single_frame_structure2" material="black" />
+            <geom class="husky/collision" mesh="single_frame_structure2_collision" />
+
+            <!-- <body name="frame_camera" pos="-0.0457 0 0.795" > -->
+            <body name="frame_camera" pos="-0.0457 0 0.915" >
+              <!-- <geom type="mesh" mesh="camera_bracket" contype="0" conaffinity="0" group="2"/> -->
+              <geom class="piper/visual" quat="0.8 1 1 0.8" type="mesh" mesh="d435" />
+              <geom class="piper/collision" quat="0.8 1 1 0.8" type="mesh" mesh="d435_collision" />
+              <camera name="frame_camera" quat="-1 -0.8 0.8 1" resolution="1920 1080" sensorsize="0.00512 0.00288" focalpixel="1397.3 1397.3" />
+            </body>
+            <body name="laser_frame" pos="0.47 0 0.18605" quat="0 -1 0 0">
+              <geom type="mesh" rgba="0 0 1 1" mesh="sick_tim_5xx" contype="0" conaffinity="0" group="2"/>
+              <site name="ray_61" pos="0 0 0" euler="-1.5707963 -0.2530697 0" size="0.001" />
+              <site name="ray_62" pos="0 0 0" euler="-1.5707963 -0.2443427 0" size="0.001" />
+              <site name="ray_63" pos="0 0 0" euler="-1.5707963 -0.2356157 0" size="0.001" />
+              <site name="ray_64" pos="0 0 0" euler="-1.5707963 -0.2268897 0" size="0.001" />
+              <site name="ray_65" pos="0 0 0" euler="-1.5707963 -0.2181627 0" size="0.001" />
+              <site name="ray_66" pos="0 0 0" euler="-1.5707963 -0.2094357 0" size="0.001" />
+              <site name="ray_67" pos="0 0 0" euler="-1.5707963 -0.2007097 0" size="0.001" />
+              <site name="ray_68" pos="0 0 0" euler="-1.5707963 -0.1919827 0" size="0.001" />
+              <site name="ray_69" pos="0 0 0" euler="-1.5707963 -0.1832567 0" size="0.001" />
+              <site name="ray_70" pos="0 0 0" euler="-1.5707963 -0.1745297 0" size="0.001" />
+              <site name="ray_71" pos="0 0 0" euler="-1.5707963 -0.1658027 0" size="0.001" />
+              <site name="ray_72" pos="0 0 0" euler="-1.5707963 -0.1570767 0" size="0.001" />
+              <site name="ray_73" pos="0 0 0" euler="-1.5707963 -0.1483497 0" size="0.001" />
+              <site name="ray_74" pos="0 0 0" euler="-1.5707963 -0.1396227 0" size="0.001" />
+              <site name="ray_75" pos="0 0 0" euler="-1.5707963 -0.1308967 0" size="0.001" />
+              <site name="ray_76" pos="0 0 0" euler="-1.5707963 -0.1221697 0" size="0.001" />
+              <site name="ray_77" pos="0 0 0" euler="-1.5707963 -0.1134437 0" size="0.001" />
+              <site name="ray_78" pos="0 0 0" euler="-1.5707963 -0.1047167 0" size="0.001" />
+              <site name="ray_79" pos="0 0 0" euler="-1.5707963 -0.0959897 0" size="0.001" />
+              <site name="ray_80" pos="0 0 0" euler="-1.5707963 -0.0872637 0" size="0.001" />
+              <site name="ray_81" pos="0 0 0" euler="-1.5707963 -0.0785367 0" size="0.001" />
+              <site name="ray_82" pos="0 0 0" euler="-1.5707963 -0.0698097 0" size="0.001" />
+              <site name="ray_83" pos="0 0 0" euler="-1.5707963 -0.0610837 0" size="0.001" />
+              <site name="ray_84" pos="0 0 0" euler="-1.5707963 -0.0523567 0" size="0.001" />
+              <site name="ray_85" pos="0 0 0" euler="-1.5707963 -0.0436297 0" size="0.001" />
+              <site name="ray_86" pos="0 0 0" euler="-1.5707963 -0.0349037 0" size="0.001" />
+              <site name="ray_87" pos="0 0 0" euler="-1.5707963 -0.0261767 0" size="0.001" />
+              <site name="ray_88" pos="0 0 0" euler="-1.5707963 -0.0174507 0" size="0.001" />
+              <site name="ray_89" pos="0 0 0" euler="-1.5707963 -0.0087237 0" size="0.001" />
+              <site name="ray_90" pos="0 0 0" euler="-1.5707963 0.0000033 0" size="0.001" />
+              <site name="ray_91" pos="0 0 0" euler="-1.5707963 0.0087293 0" size="0.001" />
+              <site name="ray_92" pos="0 0 0" euler="-1.5707963 0.0174563 0" size="0.001" />
+              <site name="ray_93" pos="0 0 0" euler="-1.5707963 0.0261833 0" size="0.001" />
+              <site name="ray_94" pos="0 0 0" euler="-1.5707963 0.0349093 0" size="0.001" />
+              <site name="ray_95" pos="0 0 0" euler="-1.5707963 0.0436363 0" size="0.001" />
+              <site name="ray_96" pos="0 0 0" euler="-1.5707963 0.0523623 0" size="0.001" />
+              <site name="ray_97" pos="0 0 0" euler="-1.5707963 0.0610893 0" size="0.001" />
+              <site name="ray_98" pos="0 0 0" euler="-1.5707963 0.0698163 0" size="0.001" />
+              <site name="ray_99" pos="0 0 0" euler="-1.5707963 0.0785423 0" size="0.001" />
+              <site name="ray_100" pos="0 0 0" euler="-1.5707963 0.0872693 0" size="0.001" />
+              <site name="ray_101" pos="0 0 0" euler="-1.5707963 0.0959963 0" size="0.001" />
+              <site name="ray_102" pos="0 0 0" euler="-1.5707963 0.1047223 0" size="0.001" />
+              <site name="ray_103" pos="0 0 0" euler="-1.5707963 0.1134493 0" size="0.001" />
+              <site name="ray_104" pos="0 0 0" euler="-1.5707963 0.1221753 0" size="0.001" />
+              <site name="ray_105" pos="0 0 0" euler="-1.5707963 0.1309023 0" size="0.001" />
+              <site name="ray_106" pos="0 0 0" euler="-1.5707963 0.1396293 0" size="0.001" />
+              <site name="ray_107" pos="0 0 0" euler="-1.5707963 0.1483553 0" size="0.001" />
+              <site name="ray_108" pos="0 0 0" euler="-1.5707963 0.1570823 0" size="0.001" />
+              <site name="ray_109" pos="0 0 0" euler="-1.5707963 0.1658093 0" size="0.001" />
+              <site name="ray_110" pos="0 0 0" euler="-1.5707963 0.1745353 0" size="0.001" />
+              <site name="ray_111" pos="0 0 0" euler="-1.5707963 0.1832623 0" size="0.001" />
+              <site name="ray_112" pos="0 0 0" euler="-1.5707963 0.1919893 0" size="0.001" />
+              <site name="ray_113" pos="0 0 0" euler="-1.5707963 0.2007153 0" size="0.001" />
+              <site name="ray_114" pos="0 0 0" euler="-1.5707963 0.2094423 0" size="0.001" />
+              <site name="ray_115" pos="0 0 0" euler="-1.5707963 0.2181683 0" size="0.001" />
+              <site name="ray_116" pos="0 0 0" euler="-1.5707963 0.2268953 0" size="0.001" />
+              <site name="ray_117" pos="0 0 0" euler="-1.5707963 0.2356223 0" size="0.001" />
+              <site name="ray_118" pos="0 0 0" euler="-1.5707963 0.2443483 0" size="0.001" />
+              <site name="ray_119" pos="0 0 0" euler="-1.5707963 0.2530753 0" size="0.001" />
+              <site name="ray_120" pos="0 0 0" euler="-1.5707963 0.2618023 0" size="0.001" />
+              <site name="ray_121" pos="0 0 0" euler="-1.5707963 0.2705283 0" size="0.001" />
+              <site name="ray_122" pos="0 0 0" euler="-1.5707963 0.2792553 0" size="0.001" />
+              <site name="ray_123" pos="0 0 0" euler="-1.5707963 0.2879813 0" size="0.001" />
+              <site name="ray_124" pos="0 0 0" euler="-1.5707963 0.2967083 0" size="0.001" />
+              <site name="ray_125" pos="0 0 0" euler="-1.5707963 0.3054353 0" size="0.001" />
+              <site name="ray_126" pos="0 0 0" euler="-1.5707963 0.3141613 0" size="0.001" />
+              <site name="ray_127" pos="0 0 0" euler="-1.5707963 0.3228883 0" size="0.001" />
+              <site name="ray_128" pos="0 0 0" euler="-1.5707963 0.3316153 0" size="0.001" />
+              <site name="ray_129" pos="0 0 0" euler="-1.5707963 0.3403413 0" size="0.001" />
+              <site name="ray_130" pos="0 0 0" euler="-1.5707963 0.3490683 0" size="0.001" />
+              <site name="ray_131" pos="0 0 0" euler="-1.5707963 0.3577943 0" size="0.001" />
+              <site name="ray_132" pos="0 0 0" euler="-1.5707963 0.3665213 0" size="0.001" />
+              <site name="ray_133" pos="0 0 0" euler="-1.5707963 0.3752483 0" size="0.001" />
+              <site name="ray_134" pos="0 0 0" euler="-1.5707963 0.3839743 0" size="0.001" />
+              <site name="ray_135" pos="0 0 0" euler="-1.5707963 0.3927013 0" size="0.001" />
+              <site name="ray_136" pos="0 0 0" euler="-1.5707963 0.4014283 0" size="0.001" />
+              <site name="ray_137" pos="0 0 0" euler="-1.5707963 0.4101543 0" size="0.001" />
+              <site name="ray_138" pos="0 0 0" euler="-1.5707963 0.4188813 0" size="0.001" />
+              <site name="ray_139" pos="0 0 0" euler="-1.5707963 0.4276083 0" size="0.001" />
+              <site name="ray_140" pos="0 0 0" euler="-1.5707963 0.4363343 0" size="0.001" />
+              <site name="ray_141" pos="0 0 0" euler="-1.5707963 0.4450613 0" size="0.001" />
+              <site name="ray_142" pos="0 0 0" euler="-1.5707963 0.4537873 0" size="0.001" />
+              <site name="ray_143" pos="0 0 0" euler="-1.5707963 0.4625143 0" size="0.001" />
+              <site name="ray_144" pos="0 0 0" euler="-1.5707963 0.4712413 0" size="0.001" />
+              <site name="ray_145" pos="0 0 0" euler="-1.5707963 0.4799673 0" size="0.001" />
+              <site name="ray_146" pos="0 0 0" euler="-1.5707963 0.4886943 0" size="0.001" />
+              <site name="ray_147" pos="0 0 0" euler="-1.5707963 0.4974213 0" size="0.001" />
+              <site name="ray_148" pos="0 0 0" euler="-1.5707963 0.5061473 0" size="0.001" />
+              <site name="ray_149" pos="0 0 0" euler="-1.5707963 0.5148743 0" size="0.001" />
+              <site name="ray_150" pos="0 0 0" euler="-1.5707963 0.5236003 0" size="0.001" />
+              <site name="ray_151" pos="0 0 0" euler="-1.5707963 0.5323273 0" size="0.001" />
+              <site name="ray_152" pos="0 0 0" euler="-1.5707963 0.5410543 0" size="0.001" />
+              <site name="ray_153" pos="0 0 0" euler="-1.5707963 0.5497803 0" size="0.001" />
+              <site name="ray_154" pos="0 0 0" euler="-1.5707963 0.5585073 0" size="0.001" />
+              <site name="ray_155" pos="0 0 0" euler="-1.5707963 0.5672343 0" size="0.001" />
+              <site name="ray_156" pos="0 0 0" euler="-1.5707963 0.5759603 0" size="0.001" />
+              <site name="ray_157" pos="0 0 0" euler="-1.5707963 0.5846873 0" size="0.001" />
+              <site name="ray_158" pos="0 0 0" euler="-1.5707963 0.5934133 0" size="0.001" />
+              <site name="ray_159" pos="0 0 0" euler="-1.5707963 0.6021403 0" size="0.001" />
+              <site name="ray_160" pos="0 0 0" euler="-1.5707963 0.6108673 0" size="0.001" />
+              <site name="ray_161" pos="0 0 0" euler="-1.5707963 0.6195933 0" size="0.001" />
+              <site name="ray_162" pos="0 0 0" euler="-1.5707963 0.6283203 0" size="0.001" />
+              <site name="ray_163" pos="0 0 0" euler="-1.5707963 0.6370473 0" size="0.001" />
+              <site name="ray_164" pos="0 0 0" euler="-1.5707963 0.6457733 0" size="0.001" />
+              <site name="ray_165" pos="0 0 0" euler="-1.5707963 0.6545003 0" size="0.001" />
+              <site name="ray_166" pos="0 0 0" euler="-1.5707963 0.6632273 0" size="0.001" />
+              <site name="ray_167" pos="0 0 0" euler="-1.5707963 0.6719533 0" size="0.001" />
+              <site name="ray_168" pos="0 0 0" euler="-1.5707963 0.6806803 0" size="0.001" />
+              <site name="ray_169" pos="0 0 0" euler="-1.5707963 0.6894063 0" size="0.001" />
+              <site name="ray_170" pos="0 0 0" euler="-1.5707963 0.6981333 0" size="0.001" />
+              <site name="ray_171" pos="0 0 0" euler="-1.5707963 0.7068603 0" size="0.001" />
+              <site name="ray_172" pos="0 0 0" euler="-1.5707963 0.7155863 0" size="0.001" />
+              <site name="ray_173" pos="0 0 0" euler="-1.5707963 0.7243133 0" size="0.001" />
+              <site name="ray_174" pos="0 0 0" euler="-1.5707963 0.7330403 0" size="0.001" />
+              <site name="ray_175" pos="0 0 0" euler="-1.5707963 0.7417663 0" size="0.001" />
+              <site name="ray_176" pos="0 0 0" euler="-1.5707963 0.7504933 0" size="0.001" />
+              <site name="ray_177" pos="0 0 0" euler="-1.5707963 0.7592193 0" size="0.001" />
+              <site name="ray_178" pos="0 0 0" euler="-1.5707963 0.7679463 0" size="0.001" />
+              <site name="ray_179" pos="0 0 0" euler="-1.5707963 0.7766733 0" size="0.001" />
+              <site name="ray_180" pos="0 0 0" euler="-1.5707963 0.7853993 0" size="0.001" />
+              <site name="ray_181" pos="0 0 0" euler="-1.5707963 0.7941263 0" size="0.001" />
+              <site name="ray_182" pos="0 0 0" euler="-1.5707963 0.8028533 0" size="0.001" />
+              <site name="ray_183" pos="0 0 0" euler="-1.5707963 0.8115793 0" size="0.001" />
+              <site name="ray_184" pos="0 0 0" euler="-1.5707963 0.8203063 0" size="0.001" />
+              <site name="ray_185" pos="0 0 0" euler="-1.5707963 0.8290323 0" size="0.001" />
+              <site name="ray_186" pos="0 0 0" euler="-1.5707963 0.8377593 0" size="0.001" />
+              <site name="ray_187" pos="0 0 0" euler="-1.5707963 0.8464863 0" size="0.001" />
+              <site name="ray_188" pos="0 0 0" euler="-1.5707963 0.8552123 0" size="0.001" />
+              <site name="ray_189" pos="0 0 0" euler="-1.5707963 0.8639393 0" size="0.001" />
+              <site name="ray_190" pos="0 0 0" euler="-1.5707963 0.8726663 0" size="0.001" />
+              <site name="ray_191" pos="0 0 0" euler="-1.5707963 0.8813923 0" size="0.001" />
+              <site name="ray_192" pos="0 0 0" euler="-1.5707963 0.8901193 0" size="0.001" />
+              <site name="ray_193" pos="0 0 0" euler="-1.5707963 0.8988463 0" size="0.001" />
+              <site name="ray_194" pos="0 0 0" euler="-1.5707963 0.9075723 0" size="0.001" />
+              <site name="ray_195" pos="0 0 0" euler="-1.5707963 0.9162993 0" size="0.001" />
+              <site name="ray_196" pos="0 0 0" euler="-1.5707963 0.9250253 0" size="0.001" />
+              <site name="ray_197" pos="0 0 0" euler="-1.5707963 0.9337523 0" size="0.001" />
+              <site name="ray_198" pos="0 0 0" euler="-1.5707963 0.9424793 0" size="0.001" />
+              <site name="ray_199" pos="0 0 0" euler="-1.5707963 0.9512053 0" size="0.001" />
+              <site name="ray_200" pos="0 0 0" euler="-1.5707963 0.9599323 0" size="0.001" />
+              <site name="ray_201" pos="0 0 0" euler="-1.5707963 0.9686593 0" size="0.001" />
+              <site name="ray_202" pos="0 0 0" euler="-1.5707963 0.9773853 0" size="0.001" />
+              <site name="ray_203" pos="0 0 0" euler="-1.5707963 0.9861123 0" size="0.001" />
+              <site name="ray_204" pos="0 0 0" euler="-1.5707963 0.9948383 0" size="0.001" />
+              <site name="ray_205" pos="0 0 0" euler="-1.5707963 1.0035653 0" size="0.001" />
+              <site name="ray_206" pos="0 0 0" euler="-1.5707963 1.0122923 0" size="0.001" />
+              <site name="ray_207" pos="0 0 0" euler="-1.5707963 1.0210183 0" size="0.001" />
+              <site name="ray_208" pos="0 0 0" euler="-1.5707963 1.0297453 0" size="0.001" />
+              <site name="ray_209" pos="0 0 0" euler="-1.5707963 1.0384723 0" size="0.001" />
+              <site name="ray_210" pos="0 0 0" euler="-1.5707963 1.0471983 0" size="0.001" />
+              <site name="ray_211" pos="0 0 0" euler="-1.5707963 1.0559253 0" size="0.001" />
+              <site name="ray_212" pos="0 0 0" euler="-1.5707963 1.0646513 0" size="0.001" />
+              <site name="ray_213" pos="0 0 0" euler="-1.5707963 1.0733783 0" size="0.001" />
+              <site name="ray_214" pos="0 0 0" euler="-1.5707963 1.0821053 0" size="0.001" />
+              <site name="ray_215" pos="0 0 0" euler="-1.5707963 1.0908313 0" size="0.001" />
+              <site name="ray_216" pos="0 0 0" euler="-1.5707963 1.0995583 0" size="0.001" />
+              <site name="ray_217" pos="0 0 0" euler="-1.5707963 1.1082853 0" size="0.001" />
+              <site name="ray_218" pos="0 0 0" euler="-1.5707963 1.1170113 0" size="0.001" />
+              <site name="ray_219" pos="0 0 0" euler="-1.5707963 1.1257383 0" size="0.001" />
+              <site name="ray_220" pos="0 0 0" euler="-1.5707963 1.1344653 0" size="0.001" />
+              <site name="ray_221" pos="0 0 0" euler="-1.5707963 1.1431913 0" size="0.001" />
+              <site name="ray_222" pos="0 0 0" euler="-1.5707963 1.1519183 0" size="0.001" />
+              <site name="ray_223" pos="0 0 0" euler="-1.5707963 1.1606443 0" size="0.001" />
+              <site name="ray_224" pos="0 0 0" euler="-1.5707963 1.1693713 0" size="0.001" />
+              <site name="ray_225" pos="0 0 0" euler="-1.5707963 1.1780983 0" size="0.001" />
+              <site name="ray_226" pos="0 0 0" euler="-1.5707963 1.1868243 0" size="0.001" />
+              <site name="ray_227" pos="0 0 0" euler="-1.5707963 1.1955513 0" size="0.001" />
+              <site name="ray_228" pos="0 0 0" euler="-1.5707963 1.2042783 0" size="0.001" />
+              <site name="ray_229" pos="0 0 0" euler="-1.5707963 1.2130043 0" size="0.001" />
+              <site name="ray_230" pos="0 0 0" euler="-1.5707963 1.2217313 0" size="0.001" />
+              <site name="ray_231" pos="0 0 0" euler="-1.5707963 1.2304573 0" size="0.001" />
+              <site name="ray_232" pos="0 0 0" euler="-1.5707963 1.2391843 0" size="0.001" />
+              <site name="ray_233" pos="0 0 0" euler="-1.5707963 1.2479113 0" size="0.001" />
+              <site name="ray_234" pos="0 0 0" euler="-1.5707963 1.2566373 0" size="0.001" />
+              <site name="ray_235" pos="0 0 0" euler="-1.5707963 1.2653643 0" size="0.001" />
+              <site name="ray_236" pos="0 0 0" euler="-1.5707963 1.2740913 0" size="0.001" />
+              <site name="ray_237" pos="0 0 0" euler="-1.5707963 1.2828173 0" size="0.001" />
+              <site name="ray_238" pos="0 0 0" euler="-1.5707963 1.2915443 0" size="0.001" />
+              <site name="ray_239" pos="0 0 0" euler="-1.5707963 1.3002703 0" size="0.001" />
+              <site name="ray_240" pos="0 0 0" euler="-1.5707963 1.3089973 0" size="0.001" />
+              <site name="ray_241" pos="0 0 0" euler="-1.5707963 1.3177243 0" size="0.001" />
+              <site name="ray_242" pos="0 0 0" euler="-1.5707963 1.3264503 0" size="0.001" />
+              <site name="ray_243" pos="0 0 0" euler="-1.5707963 1.3351773 0" size="0.001" />
+              <site name="ray_244" pos="0 0 0" euler="-1.5707963 1.3439043 0" size="0.001" />
+              <site name="ray_245" pos="0 0 0" euler="-1.5707963 1.3526303 0" size="0.001" />
+              <site name="ray_246" pos="0 0 0" euler="-1.5707963 1.3613573 0" size="0.001" />
+              <site name="ray_247" pos="0 0 0" euler="-1.5707963 1.3700843 0" size="0.001" />
+              <site name="ray_248" pos="0 0 0" euler="-1.5707963 1.3788103 0" size="0.001" />
+              <site name="ray_249" pos="0 0 0" euler="-1.5707963 1.3875373 0" size="0.001" />
+              <site name="ray_250" pos="0 0 0" euler="-1.5707963 1.3962633 0" size="0.001" />
+              <site name="ray_251" pos="0 0 0" euler="-1.5707963 1.4049903 0" size="0.001" />
+              <site name="ray_252" pos="0 0 0" euler="-1.5707963 1.4137173 0" size="0.001" />
+              <site name="ray_253" pos="0 0 0" euler="-1.5707963 1.4224433 0" size="0.001" />
+              <site name="ray_254" pos="0 0 0" euler="-1.5707963 1.4311703 0" size="0.001" />
+              <site name="ray_255" pos="0 0 0" euler="-1.5707963 1.4398973 0" size="0.001" />
+              <site name="ray_256" pos="0 0 0" euler="-1.5707963 1.4486233 0" size="0.001" />
+              <site name="ray_257" pos="0 0 0" euler="-1.5707963 1.4573503 0" size="0.001" />
+              <site name="ray_258" pos="0 0 0" euler="-1.5707963 1.4660763 0" size="0.001" />
+              <site name="ray_259" pos="0 0 0" euler="-1.5707963 1.4748033 0" size="0.001" />
+              <site name="ray_260" pos="0 0 0" euler="-1.5707963 1.4835303 0" size="0.001" />
+              <site name="ray_261" pos="0 0 0" euler="-1.5707963 1.4922563 0" size="0.001" />
+              <site name="ray_262" pos="0 0 0" euler="-1.5707963 1.5009833 0" size="0.001" />
+              <site name="ray_263" pos="0 0 0" euler="-1.5707963 1.5097103 0" size="0.001" />
+              <site name="ray_264" pos="0 0 0" euler="-1.5707963 1.5184363 0" size="0.001" />
+              <site name="ray_265" pos="0 0 0" euler="-1.5707963 1.5271633 0" size="0.001" />
+              <site name="ray_266" pos="0 0 0" euler="-1.5707963 1.5358893 0" size="0.001" />
+              <site name="ray_267" pos="0 0 0" euler="-1.5707963 1.5446163 0" size="0.001" />
+              <site name="ray_268" pos="0 0 0" euler="-1.5707963 1.5533433 0" size="0.001" />
+              <site name="ray_269" pos="0 0 0" euler="-1.5707963 1.5620693 0" size="0.001" />
+              <site name="ray_270" pos="0 0 0" euler="-1.5707963 1.5707963 0" size="0.001" />
+              <site name="ray_271" pos="0 0 0" euler="-1.5707963 1.5795233 0" size="0.001" />
+              <site name="ray_272" pos="0 0 0" euler="-1.5707963 1.5882493 0" size="0.001" />
+              <site name="ray_273" pos="0 0 0" euler="-1.5707963 1.5969763 0" size="0.001" />
+              <site name="ray_274" pos="0 0 0" euler="-1.5707963 1.6057033 0" size="0.001" />
+              <site name="ray_275" pos="0 0 0" euler="-1.5707963 1.6144293 0" size="0.001" />
+              <site name="ray_276" pos="0 0 0" euler="-1.5707963 1.6231563 0" size="0.001" />
+              <site name="ray_277" pos="0 0 0" euler="-1.5707963 1.6318823 0" size="0.001" />
+              <site name="ray_278" pos="0 0 0" euler="-1.5707963 1.6406093 0" size="0.001" />
+              <site name="ray_279" pos="0 0 0" euler="-1.5707963 1.6493363 0" size="0.001" />
+              <site name="ray_280" pos="0 0 0" euler="-1.5707963 1.6580623 0" size="0.001" />
+              <site name="ray_281" pos="0 0 0" euler="-1.5707963 1.6667893 0" size="0.001" />
+              <site name="ray_282" pos="0 0 0" euler="-1.5707963 1.6755163 0" size="0.001" />
+              <site name="ray_283" pos="0 0 0" euler="-1.5707963 1.6842423 0" size="0.001" />
+              <site name="ray_284" pos="0 0 0" euler="-1.5707963 1.6929693 0" size="0.001" />
+              <site name="ray_285" pos="0 0 0" euler="-1.5707963 1.7016953 0" size="0.001" />
+              <site name="ray_286" pos="0 0 0" euler="-1.5707963 1.7104223 0" size="0.001" />
+              <site name="ray_287" pos="0 0 0" euler="-1.5707963 1.7191493 0" size="0.001" />
+              <site name="ray_288" pos="0 0 0" euler="-1.5707963 1.7278753 0" size="0.001" />
+              <site name="ray_289" pos="0 0 0" euler="-1.5707963 1.7366023 0" size="0.001" />
+              <site name="ray_290" pos="0 0 0" euler="-1.5707963 1.7453293 0" size="0.001" />
+              <site name="ray_291" pos="0 0 0" euler="-1.5707963 1.7540553 0" size="0.001" />
+              <site name="ray_292" pos="0 0 0" euler="-1.5707963 1.7627823 0" size="0.001" />
+              <site name="ray_293" pos="0 0 0" euler="-1.5707963 1.7715083 0" size="0.001" />
+              <site name="ray_294" pos="0 0 0" euler="-1.5707963 1.7802353 0" size="0.001" />
+              <site name="ray_295" pos="0 0 0" euler="-1.5707963 1.7889623 0" size="0.001" />
+              <site name="ray_296" pos="0 0 0" euler="-1.5707963 1.7976883 0" size="0.001" />
+              <site name="ray_297" pos="0 0 0" euler="-1.5707963 1.8064153 0" size="0.001" />
+              <site name="ray_298" pos="0 0 0" euler="-1.5707963 1.8151423 0" size="0.001" />
+              <site name="ray_299" pos="0 0 0" euler="-1.5707963 1.8238683 0" size="0.001" />
+              <site name="ray_300" pos="0 0 0" euler="-1.5707963 1.8325953 0" size="0.001" />
+              <site name="ray_301" pos="0 0 0" euler="-1.5707963 1.8413223 0" size="0.001" />
+              <site name="ray_302" pos="0 0 0" euler="-1.5707963 1.8500483 0" size="0.001" />
+              <site name="ray_303" pos="0 0 0" euler="-1.5707963 1.8587753 0" size="0.001" />
+              <site name="ray_304" pos="0 0 0" euler="-1.5707963 1.8675013 0" size="0.001" />
+              <site name="ray_305" pos="0 0 0" euler="-1.5707963 1.8762283 0" size="0.001" />
+              <site name="ray_306" pos="0 0 0" euler="-1.5707963 1.8849553 0" size="0.001" />
+              <site name="ray_307" pos="0 0 0" euler="-1.5707963 1.8936813 0" size="0.001" />
+              <site name="ray_308" pos="0 0 0" euler="-1.5707963 1.9024083 0" size="0.001" />
+              <site name="ray_309" pos="0 0 0" euler="-1.5707963 1.9111353 0" size="0.001" />
+              <site name="ray_310" pos="0 0 0" euler="-1.5707963 1.9198613 0" size="0.001" />
+              <site name="ray_311" pos="0 0 0" euler="-1.5707963 1.9285883 0" size="0.001" />
+              <site name="ray_312" pos="0 0 0" euler="-1.5707963 1.9373143 0" size="0.001" />
+              <site name="ray_313" pos="0 0 0" euler="-1.5707963 1.9460413 0" size="0.001" />
+              <site name="ray_314" pos="0 0 0" euler="-1.5707963 1.9547683 0" size="0.001" />
+              <site name="ray_315" pos="0 0 0" euler="-1.5707963 1.9634943 0" size="0.001" />
+              <site name="ray_316" pos="0 0 0" euler="-1.5707963 1.9722213 0" size="0.001" />
+              <site name="ray_317" pos="0 0 0" euler="-1.5707963 1.9809483 0" size="0.001" />
+              <site name="ray_318" pos="0 0 0" euler="-1.5707963 1.9896743 0" size="0.001" />
+              <site name="ray_319" pos="0 0 0" euler="-1.5707963 1.9984013 0" size="0.001" />
+              <site name="ray_320" pos="0 0 0" euler="-1.5707963 2.0071273 0" size="0.001" />
+              <site name="ray_321" pos="0 0 0" euler="-1.5707963 2.0158543 0" size="0.001" />
+              <site name="ray_322" pos="0 0 0" euler="-1.5707963 2.0245813 0" size="0.001" />
+              <site name="ray_323" pos="0 0 0" euler="-1.5707963 2.0333073 0" size="0.001" />
+              <site name="ray_324" pos="0 0 0" euler="-1.5707963 2.0420343 0" size="0.001" />
+              <site name="ray_325" pos="0 0 0" euler="-1.5707963 2.0507613 0" size="0.001" />
+              <site name="ray_326" pos="0 0 0" euler="-1.5707963 2.0594873 0" size="0.001" />
+              <site name="ray_327" pos="0 0 0" euler="-1.5707963 2.0682143 0" size="0.001" />
+              <site name="ray_328" pos="0 0 0" euler="-1.5707963 2.0769413 0" size="0.001" />
+              <site name="ray_329" pos="0 0 0" euler="-1.5707963 2.0856673 0" size="0.001" />
+              <site name="ray_330" pos="0 0 0" euler="-1.5707963 2.0943943 0" size="0.001" />
+              <site name="ray_331" pos="0 0 0" euler="-1.5707963 2.1031203 0" size="0.001" />
+              <site name="ray_332" pos="0 0 0" euler="-1.5707963 2.1118473 0" size="0.001" />
+              <site name="ray_333" pos="0 0 0" euler="-1.5707963 2.1205743 0" size="0.001" />
+              <site name="ray_334" pos="0 0 0" euler="-1.5707963 2.1293003 0" size="0.001" />
+              <site name="ray_335" pos="0 0 0" euler="-1.5707963 2.1380273 0" size="0.001" />
+              <site name="ray_336" pos="0 0 0" euler="-1.5707963 2.1467543 0" size="0.001" />
+              <site name="ray_337" pos="0 0 0" euler="-1.5707963 2.1554803 0" size="0.001" />
+              <site name="ray_338" pos="0 0 0" euler="-1.5707963 2.1642073 0" size="0.001" />
+              <site name="ray_339" pos="0 0 0" euler="-1.5707963 2.1729333 0" size="0.001" />
+              <site name="ray_340" pos="0 0 0" euler="-1.5707963 2.1816603 0" size="0.001" />
+              <site name="ray_341" pos="0 0 0" euler="-1.5707963 2.1903873 0" size="0.001" />
+              <site name="ray_342" pos="0 0 0" euler="-1.5707963 2.1991133 0" size="0.001" />
+              <site name="ray_343" pos="0 0 0" euler="-1.5707963 2.2078403 0" size="0.001" />
+              <site name="ray_344" pos="0 0 0" euler="-1.5707963 2.2165673 0" size="0.001" />
+              <site name="ray_345" pos="0 0 0" euler="-1.5707963 2.2252933 0" size="0.001" />
+              <site name="ray_346" pos="0 0 0" euler="-1.5707963 2.2340203 0" size="0.001" />
+              <site name="ray_347" pos="0 0 0" euler="-1.5707963 2.2427463 0" size="0.001" />
+              <site name="ray_348" pos="0 0 0" euler="-1.5707963 2.2514733 0" size="0.001" />
+              <site name="ray_349" pos="0 0 0" euler="-1.5707963 2.2602003 0" size="0.001" />
+              <site name="ray_350" pos="0 0 0" euler="-1.5707963 2.2689263 0" size="0.001" />
+              <site name="ray_351" pos="0 0 0" euler="-1.5707963 2.2776533 0" size="0.001" />
+              <site name="ray_352" pos="0 0 0" euler="-1.5707963 2.2863803 0" size="0.001" />
+              <site name="ray_353" pos="0 0 0" euler="-1.5707963 2.2951063 0" size="0.001" />
+              <site name="ray_354" pos="0 0 0" euler="-1.5707963 2.3038333 0" size="0.001" />
+              <site name="ray_355" pos="0 0 0" euler="-1.5707963 2.3125603 0" size="0.001" />
+              <site name="ray_356" pos="0 0 0" euler="-1.5707963 2.3212863 0" size="0.001" />
+              <site name="ray_357" pos="0 0 0" euler="-1.5707963 2.3300133 0" size="0.001" />
+              <site name="ray_358" pos="0 0 0" euler="-1.5707963 2.3387393 0" size="0.001" />
+              <site name="ray_359" pos="0 0 0" euler="-1.5707963 2.3474663 0" size="0.001" />
+              <site name="ray_360" pos="0 0 0" euler="-1.5707963 2.3561933 0" size="0.001" />
+              <site name="ray_361" pos="0 0 0" euler="-1.5707963 2.3649193 0" size="0.001" />
+              <site name="ray_362" pos="0 0 0" euler="-1.5707963 2.3736463 0" size="0.001" />
+              <site name="ray_363" pos="0 0 0" euler="-1.5707963 2.3823733 0" size="0.001" />
+              <site name="ray_364" pos="0 0 0" euler="-1.5707963 2.3910993 0" size="0.001" />
+              <site name="ray_365" pos="0 0 0" euler="-1.5707963 2.3998263 0" size="0.001" />
+              <site name="ray_366" pos="0 0 0" euler="-1.5707963 2.4085523 0" size="0.001" />
+              <site name="ray_367" pos="0 0 0" euler="-1.5707963 2.4172793 0" size="0.001" />
+              <site name="ray_368" pos="0 0 0" euler="-1.5707963 2.4260063 0" size="0.001" />
+              <site name="ray_369" pos="0 0 0" euler="-1.5707963 2.4347323 0" size="0.001" />
+              <site name="ray_370" pos="0 0 0" euler="-1.5707963 2.4434593 0" size="0.001" />
+              <site name="ray_371" pos="0 0 0" euler="-1.5707963 2.4521863 0" size="0.001" />
+              <site name="ray_372" pos="0 0 0" euler="-1.5707963 2.4609123 0" size="0.001" />
+              <site name="ray_373" pos="0 0 0" euler="-1.5707963 2.4696393 0" size="0.001" />
+              <site name="ray_374" pos="0 0 0" euler="-1.5707963 2.4783653 0" size="0.001" />
+              <site name="ray_375" pos="0 0 0" euler="-1.5707963 2.4870923 0" size="0.001" />
+              <site name="ray_376" pos="0 0 0" euler="-1.5707963 2.4958193 0" size="0.001" />
+              <site name="ray_377" pos="0 0 0" euler="-1.5707963 2.5045453 0" size="0.001" />
+              <site name="ray_378" pos="0 0 0" euler="-1.5707963 2.5132723 0" size="0.001" />
+              <site name="ray_379" pos="0 0 0" euler="-1.5707963 2.5219993 0" size="0.001" />
+              <site name="ray_380" pos="0 0 0" euler="-1.5707963 2.5307253 0" size="0.001" />
+              <site name="ray_381" pos="0 0 0" euler="-1.5707963 2.5394523 0" size="0.001" />
+              <site name="ray_382" pos="0 0 0" euler="-1.5707963 2.5481793 0" size="0.001" />
+              <site name="ray_383" pos="0 0 0" euler="-1.5707963 2.5569053 0" size="0.001" />
+              <site name="ray_384" pos="0 0 0" euler="-1.5707963 2.5656323 0" size="0.001" />
+              <site name="ray_385" pos="0 0 0" euler="-1.5707963 2.5743583 0" size="0.001" />
+              <site name="ray_386" pos="0 0 0" euler="-1.5707963 2.5830853 0" size="0.001" />
+              <site name="ray_387" pos="0 0 0" euler="-1.5707963 2.5918123 0" size="0.001" />
+              <site name="ray_388" pos="0 0 0" euler="-1.5707963 2.6005383 0" size="0.001" />
+              <site name="ray_389" pos="0 0 0" euler="-1.5707963 2.6092653 0" size="0.001" />
+              <site name="ray_390" pos="0 0 0" euler="-1.5707963 2.6179923 0" size="0.001" />
+              <site name="ray_391" pos="0 0 0" euler="-1.5707963 2.6267183 0" size="0.001" />
+              <site name="ray_392" pos="0 0 0" euler="-1.5707963 2.6354453 0" size="0.001" />
+              <site name="ray_393" pos="0 0 0" euler="-1.5707963 2.6441713 0" size="0.001" />
+              <site name="ray_394" pos="0 0 0" euler="-1.5707963 2.6528983 0" size="0.001" />
+              <site name="ray_395" pos="0 0 0" euler="-1.5707963 2.6616253 0" size="0.001" />
+              <site name="ray_396" pos="0 0 0" euler="-1.5707963 2.6703513 0" size="0.001" />
+              <site name="ray_397" pos="0 0 0" euler="-1.5707963 2.6790783 0" size="0.001" />
+              <site name="ray_398" pos="0 0 0" euler="-1.5707963 2.6878053 0" size="0.001" />
+              <site name="ray_399" pos="0 0 0" euler="-1.5707963 2.6965313 0" size="0.001" />
+              <site name="ray_400" pos="0 0 0" euler="-1.5707963 2.7052583 0" size="0.001" />
+              <site name="ray_401" pos="0 0 0" euler="-1.5707963 2.7139843 0" size="0.001" />
+              <site name="ray_402" pos="0 0 0" euler="-1.5707963 2.7227113 0" size="0.001" />
+              <site name="ray_403" pos="0 0 0" euler="-1.5707963 2.7314383 0" size="0.001" />
+              <site name="ray_404" pos="0 0 0" euler="-1.5707963 2.7401643 0" size="0.001" />
+              <site name="ray_405" pos="0 0 0" euler="-1.5707963 2.7488913 0" size="0.001" />
+              <site name="ray_406" pos="0 0 0" euler="-1.5707963 2.7576183 0" size="0.001" />
+              <site name="ray_407" pos="0 0 0" euler="-1.5707963 2.7663443 0" size="0.001" />
+              <site name="ray_408" pos="0 0 0" euler="-1.5707963 2.7750713 0" size="0.001" />
+              <site name="ray_409" pos="0 0 0" euler="-1.5707963 2.7837983 0" size="0.001" />
+              <site name="ray_410" pos="0 0 0" euler="-1.5707963 2.7925243 0" size="0.001" />
+              <site name="ray_411" pos="0 0 0" euler="-1.5707963 2.8012513 0" size="0.001" />
+              <site name="ray_412" pos="0 0 0" euler="-1.5707963 2.8099773 0" size="0.001" />
+              <site name="ray_413" pos="0 0 0" euler="-1.5707963 2.8187043 0" size="0.001" />
+              <site name="ray_414" pos="0 0 0" euler="-1.5707963 2.8274313 0" size="0.001" />
+              <site name="ray_415" pos="0 0 0" euler="-1.5707963 2.8361573 0" size="0.001" />
+              <site name="ray_416" pos="0 0 0" euler="-1.5707963 2.8448843 0" size="0.001" />
+              <site name="ray_417" pos="0 0 0" euler="-1.5707963 2.8536113 0" size="0.001" />
+              <site name="ray_418" pos="0 0 0" euler="-1.5707963 2.8623373 0" size="0.001" />
+              <site name="ray_419" pos="0 0 0" euler="-1.5707963 2.8710643 0" size="0.001" />
+              <site name="ray_420" pos="0 0 0" euler="-1.5707963 2.8797903 0" size="0.001" />
+              <site name="ray_421" pos="0 0 0" euler="-1.5707963 2.8885173 0" size="0.001" />
+              <site name="ray_422" pos="0 0 0" euler="-1.5707963 2.8972443 0" size="0.001" />
+              <site name="ray_423" pos="0 0 0" euler="-1.5707963 2.9059703 0" size="0.001" />
+              <site name="ray_424" pos="0 0 0" euler="-1.5707963 2.9146973 0" size="0.001" />
+              <site name="ray_425" pos="0 0 0" euler="-1.5707963 2.9234243 0" size="0.001" />
+              <site name="ray_426" pos="0 0 0" euler="-1.5707963 2.9321503 0" size="0.001" />
+              <site name="ray_427" pos="0 0 0" euler="-1.5707963 2.9408773 0" size="0.001" />
+              <site name="ray_428" pos="0 0 0" euler="-1.5707963 2.9496033 0" size="0.001" />
+              <site name="ray_429" pos="0 0 0" euler="-1.5707963 2.9583303 0" size="0.001" />
+              <site name="ray_430" pos="0 0 0" euler="-1.5707963 2.9670573 0" size="0.001" />
+              <site name="ray_431" pos="0 0 0" euler="-1.5707963 2.9757833 0" size="0.001" />
+              <site name="ray_432" pos="0 0 0" euler="-1.5707963 2.9845103 0" size="0.001" />
+              <site name="ray_433" pos="0 0 0" euler="-1.5707963 2.9932373 0" size="0.001" />
+              <site name="ray_434" pos="0 0 0" euler="-1.5707963 3.0019633 0" size="0.001" />
+              <site name="ray_435" pos="0 0 0" euler="-1.5707963 3.0106903 0" size="0.001" />
+              <site name="ray_436" pos="0 0 0" euler="-1.5707963 3.0194173 0" size="0.001" />
+              <site name="ray_437" pos="0 0 0" euler="-1.5707963 3.0281433 0" size="0.001" />
+              <site name="ray_438" pos="0 0 0" euler="-1.5707963 3.0368703 0" size="0.001" />
+              <site name="ray_439" pos="0 0 0" euler="-1.5707963 3.0455963 0" size="0.001" />
+              <site name="ray_440" pos="0 0 0" euler="-1.5707963 3.0543233 0" size="0.001" />
+              <site name="ray_441" pos="0 0 0" euler="-1.5707963 3.0630503 0" size="0.001" />
+              <site name="ray_442" pos="0 0 0" euler="-1.5707963 3.0717763 0" size="0.001" />
+              <site name="ray_443" pos="0 0 0" euler="-1.5707963 3.0805033 0" size="0.001" />
+              <site name="ray_444" pos="0 0 0" euler="-1.5707963 3.0892303 0" size="0.001" />
+              <site name="ray_445" pos="0 0 0" euler="-1.5707963 3.0979563 0" size="0.001" />
+              <site name="ray_446" pos="0 0 0" euler="-1.5707963 3.1066833 0" size="0.001" />
+              <site name="ray_447" pos="0 0 0" euler="-1.5707963 3.1154093 0" size="0.001" />
+              <site name="ray_448" pos="0 0 0" euler="-1.5707963 3.1241363 0" size="0.001" />
+              <site name="ray_449" pos="0 0 0" euler="-1.5707963 3.1328633 0" size="0.001" />
+              <site name="ray_450" pos="0 0 0" euler="-1.5707963 3.1415893 0" size="0.001" />
+              <site name="ray_451" pos="0 0 0" euler="-1.5707963 3.1503163 0" size="0.001" />
+              <site name="ray_452" pos="0 0 0" euler="-1.5707963 3.1590433 0" size="0.001" />
+              <site name="ray_453" pos="0 0 0" euler="-1.5707963 3.1677693 0" size="0.001" />
+              <site name="ray_454" pos="0 0 0" euler="-1.5707963 3.1764963 0" size="0.001" />
+              <site name="ray_455" pos="0 0 0" euler="-1.5707963 3.1852223 0" size="0.001" />
+              <site name="ray_456" pos="0 0 0" euler="-1.5707963 3.1939493 0" size="0.001" />
+              <site name="ray_457" pos="0 0 0" euler="-1.5707963 3.2026763 0" size="0.001" />
+              <site name="ray_458" pos="0 0 0" euler="-1.5707963 3.2114023 0" size="0.001" />
+              <site name="ray_459" pos="0 0 0" euler="-1.5707963 3.2201293 0" size="0.001" />
+              <site name="ray_460" pos="0 0 0" euler="-1.5707963 3.2288563 0" size="0.001" />
+              <site name="ray_461" pos="0 0 0" euler="-1.5707963 3.2375823 0" size="0.001" />
+              <site name="ray_462" pos="0 0 0" euler="-1.5707963 3.2463093 0" size="0.001" />
+              <site name="ray_463" pos="0 0 0" euler="-1.5707963 3.2550363 0" size="0.001" />
+              <site name="ray_464" pos="0 0 0" euler="-1.5707963 3.2637623 0" size="0.001" />
+              <site name="ray_465" pos="0 0 0" euler="-1.5707963 3.2724893 0" size="0.001" />
+              <site name="ray_466" pos="0 0 0" euler="-1.5707963 3.2812153 0" size="0.001" />
+              <site name="ray_467" pos="0 0 0" euler="-1.5707963 3.2899423 0" size="0.001" />
+              <site name="ray_468" pos="0 0 0" euler="-1.5707963 3.2986693 0" size="0.001" />
+              <site name="ray_469" pos="0 0 0" euler="-1.5707963 3.3073953 0" size="0.001" />
+              <site name="ray_470" pos="0 0 0" euler="-1.5707963 3.3161223 0" size="0.001" />
+              <site name="ray_471" pos="0 0 0" euler="-1.5707963 3.3248493 0" size="0.001" />
+              <site name="ray_472" pos="0 0 0" euler="-1.5707963 3.3335753 0" size="0.001" />
+              <site name="ray_473" pos="0 0 0" euler="-1.5707963 3.3423023 0" size="0.001" />
+              <site name="ray_474" pos="0 0 0" euler="-1.5707963 3.3510283 0" size="0.001" />
+              <site name="ray_475" pos="0 0 0" euler="-1.5707963 3.3597553 0" size="0.001" />
+              <site name="ray_476" pos="0 0 0" euler="-1.5707963 3.3684823 0" size="0.001" />
+              <site name="ray_477" pos="0 0 0" euler="-1.5707963 3.3772083 0" size="0.001" />
+              <site name="ray_478" pos="0 0 0" euler="-1.5707963 3.3859353 0" size="0.001" />
+              <site name="ray_479" pos="0 0 0" euler="-1.5707963 3.3946623 0" size="0.001" />
+            </body>
+            <!-- scan_frame: Z-up frame at same position as laser_frame, for SLAM/Nav2 -->
+            <body name="scan_frame" pos="0.47 0 0.18605">
+              <site name="lidar_scan_site" pos="0 0 0" size="0.005" rgba="0 1 0 0.5" type="sphere"/>
+            </body>
+          </body>
+
+          <body name="base_piper" pos="0.31 0 0.52" childclass="piper" gravcomp="1">
+            <inertial pos="-0.00979275 1.82906e-06 0.04101" quat="0.692988 -0.137524 -0.137826 0.69416" mass="0.162549"
+              diaginertia="0.000269445 0.000227478 0.000221437"/>
+            <geom class="piper/visual" density="0" mesh="base_link" material="gray_mat"/>
+            <!-- <geom class="piper/collision" mesh="base_link"/> -->
+            <body name="link1" pos="0 0 0.123" quat="0.707105 0 0 -0.707108" gravcomp="1">
+              <inertial pos="0.00131676 0.000310289 -0.00922875" quat="0.557105 0.432155 0.377373 0.600388" mass="0.097868"
+                diaginertia="9.25942e-05 8.3083e-05 7.69469e-05"/>
+              <joint name="joint1" axis="0 0 1" range="-2.618 2.618"/>
+              <geom class="piper/visual" density="0" mesh="link1" material="gray_mat"/>
+              <!-- <geom class="piper/collision" mesh="link1"/> -->
+              <body name="link2" quat="0.499998 0.5 -0.500002 -0.5" gravcomp="1">
+                <inertial pos="0.148794 -0.00242027 0.00175155" quat="-0.0249063 0.70684 0.00803509 0.706889" mass="0.290889"
+                  diaginertia="0.00177549 0.00173142 0.00014552"/>
+                <joint name="joint2" axis="0 0 1" range="0 3.14"/>
+                <geom mesh="link2_0" material="gray_mat" class="piper/visual"/>
+                <geom mesh="link2_1" material="darker_gray_mat" class="piper/visual"/>
+                <geom mesh="link2_2" material="darker_gray_mat" class="piper/visual"/>
+                <geom mesh="link2_3" material="dark_gray_mat" class="piper/visual"/>
+                <geom mesh="link2_4" material="dark_gray_mat" class="piper/visual"/>
+                <geom mesh="link2_5" material="red_mat" class="piper/visual"/>
+                <geom mesh="link2_6" material="dark_gray_mat" class="piper/visual"/>
+                <geom mesh="link2_7" material="gray_mat" class="piper/visual"/>
+                <geom mesh="link2_8" material="red_mat" class="piper/visual"/>
+                <geom mesh="link2_9" material="red_mat" class="piper/visual"/>
+                <geom mesh="link2_10" material="gray_mat" class="piper/visual"/>
+                <geom mesh="link2_11" material="red_mat" class="piper/visual"/>
+                <geom mesh="link2_12" material="red_mat" class="piper/visual"/>
+                <geom mesh="link2_13" material="red_mat" class="piper/visual"/>
+                <geom mesh="link2_14" material="red_mat" class="piper/visual"/>
+                <geom mesh="link2_15" material="red_mat" class="piper/visual"/>
+                <geom mesh="link2_16" material="red_mat" class="piper/visual"/>
+                <geom mesh="link2_17" material="red_mat" class="piper/visual"/>
+                <geom mesh="link2_18" material="red_mat" class="piper/visual"/>
+                <geom mesh="link2_19" material="red_mat" class="piper/visual"/>
+                <geom mesh="link2_20" material="red_mat" class="piper/visual"/>
+                <geom mesh="link2_21" material="gray_mat" class="piper/visual"/>
+                <geom mesh="link2_22" material="red_mat" class="piper/visual"/>
+                <geom mesh="link2_23" material="red_mat" class="piper/visual"/>
+                <geom mesh="link2_24" material="red_mat" class="piper/visual"/>
+                <geom mesh="link2_25" material="dark_gray_mat" class="piper/visual"/>
+                <geom mesh="link2_26" material="red_mat" class="piper/visual"/>
+                <geom mesh="link2_27" material="darker_gray_mat" class="piper/visual"/>
+                <geom mesh="link2_28" material="darker_gray_mat" class="piper/visual"/>
+                <geom mesh="link2_29" material="darker_gray_mat" class="piper/visual"/>
+                <geom mesh="link2_30" material="darker_gray_mat" class="piper/visual"/>
+                <geom mesh="link2_31" material="light_medium_gray_mat" class="piper/visual"/>
+                <!-- <geom mesh="link2" class="piper/collision"/> -->
+                <body name="link3" pos="0.28358 0.028726 0" quat="0.998726 0 0 0.0504536" gravcomp="1">
+                  <inertial pos="-0.0996835 0.0349477 0.000508026" quat="0.0777021 0.702287 -0.0990541 0.700674"
+                    mass="0.290848" diaginertia="0.000241946 0.000222224 0.000100384"/>
+                  <joint name="joint3" pos="0 0 0" axis="0 0 1" range="-2.697 0"/>
+                  <geom mesh="link3_0" material="darker_gray_mat" class="piper/visual"/>
+                  <geom mesh="link3_1" material="red_mat" class="piper/visual"/>
+                  <geom mesh="link3_2" material="gray_mat" class="piper/visual"/>
+                  <geom mesh="link3_3" material="gray_mat" class="piper/visual"/>
+                  <geom mesh="link3_4" material="gray_mat" class="piper/visual"/>
+                  <geom mesh="link3_5" material="gray_mat" class="piper/visual"/>
+                  <geom mesh="link3_7" material="darker_gray_mat" class="piper/visual"/>
+                  <geom mesh="link3_8" material="white_mat" class="piper/visual"/>
+                  <geom mesh="link3_9" material="red_mat" class="piper/visual"/>
+                  <geom mesh="link3_10" material="white_mat" class="piper/visual"/>
+                  <geom mesh="link3_11" material="white_mat" class="piper/visual"/>
+                  <geom mesh="link3_12" material="white_mat" class="piper/visual"/>
+                  <geom mesh="link3_13" material="white_mat" class="piper/visual"/>
+                  <geom mesh="link3_14" material="gray_mat" class="piper/visual"/>
+                  <geom mesh="link3_15" material="gray_mat" class="piper/visual"/>
+                  <geom mesh="link3_16" material="gray_mat" class="piper/visual"/>
+                  <geom mesh="link3_17" material="gray_mat" class="piper/visual"/>
+                  <geom mesh="link3_18" material="gray_mat" class="piper/visual"/>
+                  <geom mesh="link3_19" material="gray_mat" class="piper/visual"/>
+                  <geom mesh="link3_20" material="gray_mat" class="piper/visual"/>
+                  <geom mesh="link3_21" material="gray_mat" class="piper/visual"/>
+                  <geom mesh="link3_22" material="gray_mat" class="piper/visual"/>
+                  <geom mesh="link3_23" material="gray_mat" class="piper/visual"/>
+                  <geom mesh="link3_24" material="gray_mat" class="piper/visual"/>
+                  <geom mesh="link3_25" material="gray_mat" class="piper/visual"/>
+                  <geom mesh="link3_26" material="gray_mat" class="piper/visual"/>
+                  <geom mesh="link3_27" material="gray_mat" class="piper/visual"/>
+                  <geom mesh="link3_28" material="gray_mat" class="piper/visual"/>
+                  <!-- <geom mesh="link3" class="piper/collision"/> -->
+                  <body name="link4" pos="-0.24221 0.068514 0" quat="0.544767 -0.544769 -0.450809 0.450808" gravcomp="1">
+                    <inertial pos="0.000276465 -0.00102804 -0.00472831" quat="0.492305 0.505285 0.503294 0.499017"
+                      mass="0.127087" diaginertia="4.87057e-05 4.10595e-05 3.82001e-05"/>
+                    <joint name="joint4" axis="0 0 1" range="-1.832 1.832"/>
+                    <geom mesh="link4_2" material="gray_mat" class="piper/visual"/>
+                    <geom mesh="link4_3" material="darker_gray_mat" class="piper/visual"/>
+                    <geom mesh="link4_4" material="gray_mat" class="piper/visual"/>
+                    <geom mesh="link4_5" material="gray_mat" class="piper/visual"/>
+                    <geom mesh="link4_6" material="gray_mat" class="piper/visual"/>
+                    <!-- <geom mesh="link4" class="piper/collision"/> -->
+                    <body name="link5" quat="0.707105 0.707108 0 0" gravcomp="1">
+                      <inertial pos="8.82262e-05 0.0566829 -0.0019612" quat="0.507447 0.490986 0.506887 0.494466"
+                        mass="0.144711" diaginertia="0.001 0.001 0.001"/>
+                      <joint name="joint5" axis="0 0 1" range="-1.22 1.22"/>
+                      <geom mesh="link5_2" material="black_mat" class="piper/visual"/>
+                      <geom mesh="link5_3" material="black_mat" class="piper/visual"/>
+                      <geom mesh="link5_4" material="darker_gray_mat" class="piper/visual"/>
+                      <geom mesh="link5_5" material="gray_mat" class="piper/visual"/>
+                      <geom mesh="link5_6" material="light_gray_mat" class="piper/visual"/>
+                      <geom mesh="link5_7" material="gray_mat" class="piper/visual"/>
+                      <geom mesh="link5_8" material="gray_mat" class="piper/visual"/>
+                      <!-- <geom mesh="link5" class="piper/collision"/> -->
+                      <body name="link6" pos="0 0.091 0.0014165" quat="0 0 -0.707105 -0.707108" gravcomp="1">
+                        <inertial pos="0.0010312 0.0121761 0.0315481" quat="0.0230402 0.707091 0.0373344 0.70576" mass="1.2"
+                          diaginertia="0.001 0.001 0.001"/>
+                        <joint name="joint6" axis="0 0 1" range="-3.14 3.14"/>
+                        <geom quat="0.707105 0 0 0.707108" mesh="link6" material="gray_mat" class="piper/visual"/>
+                        <geom quat="0.707105 0 0 0.707108" mesh="link6" class="piper/collision"/>
+                        <body name="gripper_mount" pos="0 0 0.0439" quat="0.707107 0 -0.707107 0" >
+                          <geom type="mesh" rgba="0.2 0.2 0.2 1" mesh="D435_gripper_mount" class="piper/visual" />
+                          <body name="gripper_camera" pos="0.015 0 0.0664">
+                            <geom quat="0.8 1 1 0.8" type="mesh" mesh="d435" class="piper/visual"/>
+                            <camera name="gripper_camera" quat="-1 -0.5 0.5 1" resolution="1920 1080" sensorsize="0.00512 0.00288" focalpixel="1397.3 1397.3" />
+                            <!-- <camera name="gripper_camera" quat="-1 -0.5 0.5 1" resolution="1280 720" sensorsize="3.67 2.06" focalpixel="615 615" /> -->
+                          </body>
+                        </body>
+
+                        <body name="link7" pos="0 0 0.13503" quat="1.89468e-08 1.89469e-08 0.707108 0.707105" gravcomp="1">
+                          <inertial pos="-0.000277778 -0.0467673 -0.00921029" quat="0.46134 0.536174 -0.553273 0.439968"
+                            mass="0.0264823" diaginertia="0.001 0.001 0.001"/>
+                          <joint name="joint7" axis="0 0 -1" class="finger" range="0 0.035"/>
+                          <geom mesh="link7" material="gray_mat" class="piper/visual"/>
+                          <geom type="box" size=".012 .015 .0025" pos="0 -0.015 -0.0025" rgba="1 0 0 .2" class="piper/collision"/>
+                          <geom type="box" size=".015 .015 .0025" pos="0 -0.045 -0.0025" rgba="0 0 1 .2" class="piper/collision"/>
+                        </body>
+                        <body name="link8" pos="0 0 0.13503" quat="1.89468e-08 -1.89469e-08 -0.707108 0.707105" gravcomp="1">
+                          <inertial pos="0.000277817 0.0467674 -0.0092103" quat="0.553273 0.439968 -0.46134 0.536174"
+                            mass="0.0264822" diaginertia="0.001 0.001 0.001"/>
+                          <joint name="joint8" axis="0 0 1" class="finger" range="-0.035 0"/>
+                          <geom mesh="link8" material="gray_mat" class="piper/visual"/>
+                          <geom type="box" size=".012 .015 .0025" pos="0 0.015 -0.0025" rgba="1 0 0 .2" class="piper/collision"/>
+                          <geom type="box" size=".015 .015 .0025" pos="0 0.045 -0.0025" rgba="0 0 1 .2" class="piper/collision"/>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+
+        </body>
+      </body>
+    </body>
+
+  </worldbody>
+
+  <actuator>
+    <velocity name="front_left_wheel"  joint="front_left_wheel"  kv="100" forcerange="-60 60" ctrlrange="-10 10"/>
+    <velocity name="front_right_wheel" joint="front_right_wheel" kv="100" forcerange="-60 60" ctrlrange="-10 10"/>
+    <velocity name="rear_left_wheel"   joint="rear_left_wheel"   kv="100" forcerange="-60 60" ctrlrange="-10 10"/>
+    <velocity name="rear_right_wheel"  joint="rear_right_wheel"  kv="100" forcerange="-60 60" ctrlrange="-10 10"/>
+  </actuator>
+
+  <contact>
+    <exclude body1="base_link" body2="base_piper"/>
+  </contact>
+
+  <equality>
+    <joint joint1="joint8" joint2="joint7" polycoef="0 -1 0 0 0"/>
+  </equality>
+
+  <actuator>
+    <position name="joint1" joint="joint1" class="piper" kp="80" kv="5"/>
+    <position name="joint2" joint="joint2" class="piper" kp="80" kv="5"/>
+    <position name="joint3" joint="joint3" class="piper" kp="80" kv="5"/>
+    <position name="joint4" joint="joint4" class="piper" kp="40" kv="5"/>
+    <position name="joint5" joint="joint5" class="piper" kp="10" kv="1.5"/>
+    <position name="joint6" joint="joint6" class="piper" kp="10" kv="1.5"/>
+    <!-- kp 40 -> 400: 폐합 목표 0에 물체가 joint7=0.031(6.2cm 물체)에서 막히면 힘은
+         kp x 0.031이다. kp=40이면 1.24N/손가락 -> 마찰(mu 1) 유지력 2.5N으로 0.3kg 사과
+         (2.97N)도 못 든다(실측: 폐합 후 joint7 0.029~0.033으로 감싸고도 들면서 놓침).
+         kp=400이면 12N이지만 finger class forcerange +-10N에 걸려 10N/손가락 -> 유지력 20N.
+         안정성: 유효질량 ~0.03kg, kp 400 -> w=115rad/s, dt 0.002 -> 안정. kv 8 -> zeta~1.1. -->
+    <position name="gripper" joint="joint7" class="finger" kp="400" kv="8"/>
+  </actuator>
+
+  <sensor>
+    <!-- position_sensor / orientation_sensor removed: publishing world->base_link TF
+         conflicts with diff_drive_controller's odom->base_link (TF loop). -->
+    <framelinvel objtype="site" objname="base_link" name="linear_velocity_sensor" />
+    <frameangvel objtype="site" objname="base_link" name="angular_velocity_sensor" />
+
+    <!-- IMU (gyro + accelerometer) on site base_link.
+         mujoco_ros2_control이 gyro+accel을 sensor_msgs/Imu(frame_id=base_link)로
+         토픽 /base_link_imu_sensor/imu 에 발행한다. robot_localization EKF가 이
+         자이로 yaw-rate를 융합해 스키드 스티어 바퀴 슬립으로 인한 회전 오도메트리
+         오차를 보정한다. (gyro와 accel 둘 다 있어야 IMU로 등록됨: isValid) -->
+    <gyro site="base_link" name="imu_gyro" />
+    <accelerometer site="base_link" name="imu_accel" />
+
+    <!-- LIDAR sensor: 540 degree FOV, 0.05m to 25.0m range -->
+    <rangefinder name="lidar_ray_61" site="ray_61" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_62" site="ray_62" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_63" site="ray_63" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_64" site="ray_64" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_65" site="ray_65" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_66" site="ray_66" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_67" site="ray_67" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_68" site="ray_68" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_69" site="ray_69" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_70" site="ray_70" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_71" site="ray_71" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_72" site="ray_72" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_73" site="ray_73" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_74" site="ray_74" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_75" site="ray_75" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_76" site="ray_76" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_77" site="ray_77" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_78" site="ray_78" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_79" site="ray_79" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_80" site="ray_80" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_81" site="ray_81" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_82" site="ray_82" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_83" site="ray_83" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_84" site="ray_84" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_85" site="ray_85" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_86" site="ray_86" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_87" site="ray_87" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_88" site="ray_88" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_89" site="ray_89" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_90" site="ray_90" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_91" site="ray_91" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_92" site="ray_92" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_93" site="ray_93" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_94" site="ray_94" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_95" site="ray_95" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_96" site="ray_96" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_97" site="ray_97" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_98" site="ray_98" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_99" site="ray_99" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_100" site="ray_100" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_101" site="ray_101" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_102" site="ray_102" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_103" site="ray_103" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_104" site="ray_104" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_105" site="ray_105" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_106" site="ray_106" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_107" site="ray_107" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_108" site="ray_108" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_109" site="ray_109" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_110" site="ray_110" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_111" site="ray_111" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_112" site="ray_112" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_113" site="ray_113" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_114" site="ray_114" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_115" site="ray_115" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_116" site="ray_116" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_117" site="ray_117" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_118" site="ray_118" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_119" site="ray_119" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_120" site="ray_120" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_121" site="ray_121" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_122" site="ray_122" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_123" site="ray_123" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_124" site="ray_124" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_125" site="ray_125" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_126" site="ray_126" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_127" site="ray_127" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_128" site="ray_128" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_129" site="ray_129" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_130" site="ray_130" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_131" site="ray_131" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_132" site="ray_132" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_133" site="ray_133" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_134" site="ray_134" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_135" site="ray_135" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_136" site="ray_136" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_137" site="ray_137" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_138" site="ray_138" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_139" site="ray_139" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_140" site="ray_140" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_141" site="ray_141" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_142" site="ray_142" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_143" site="ray_143" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_144" site="ray_144" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_145" site="ray_145" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_146" site="ray_146" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_147" site="ray_147" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_148" site="ray_148" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_149" site="ray_149" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_150" site="ray_150" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_151" site="ray_151" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_152" site="ray_152" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_153" site="ray_153" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_154" site="ray_154" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_155" site="ray_155" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_156" site="ray_156" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_157" site="ray_157" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_158" site="ray_158" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_159" site="ray_159" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_160" site="ray_160" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_161" site="ray_161" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_162" site="ray_162" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_163" site="ray_163" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_164" site="ray_164" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_165" site="ray_165" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_166" site="ray_166" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_167" site="ray_167" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_168" site="ray_168" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_169" site="ray_169" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_170" site="ray_170" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_171" site="ray_171" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_172" site="ray_172" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_173" site="ray_173" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_174" site="ray_174" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_175" site="ray_175" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_176" site="ray_176" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_177" site="ray_177" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_178" site="ray_178" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_179" site="ray_179" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_180" site="ray_180" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_181" site="ray_181" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_182" site="ray_182" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_183" site="ray_183" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_184" site="ray_184" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_185" site="ray_185" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_186" site="ray_186" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_187" site="ray_187" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_188" site="ray_188" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_189" site="ray_189" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_190" site="ray_190" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_191" site="ray_191" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_192" site="ray_192" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_193" site="ray_193" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_194" site="ray_194" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_195" site="ray_195" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_196" site="ray_196" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_197" site="ray_197" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_198" site="ray_198" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_199" site="ray_199" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_200" site="ray_200" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_201" site="ray_201" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_202" site="ray_202" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_203" site="ray_203" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_204" site="ray_204" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_205" site="ray_205" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_206" site="ray_206" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_207" site="ray_207" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_208" site="ray_208" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_209" site="ray_209" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_210" site="ray_210" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_211" site="ray_211" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_212" site="ray_212" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_213" site="ray_213" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_214" site="ray_214" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_215" site="ray_215" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_216" site="ray_216" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_217" site="ray_217" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_218" site="ray_218" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_219" site="ray_219" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_220" site="ray_220" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_221" site="ray_221" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_222" site="ray_222" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_223" site="ray_223" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_224" site="ray_224" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_225" site="ray_225" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_226" site="ray_226" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_227" site="ray_227" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_228" site="ray_228" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_229" site="ray_229" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_230" site="ray_230" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_231" site="ray_231" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_232" site="ray_232" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_233" site="ray_233" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_234" site="ray_234" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_235" site="ray_235" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_236" site="ray_236" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_237" site="ray_237" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_238" site="ray_238" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_239" site="ray_239" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_240" site="ray_240" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_241" site="ray_241" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_242" site="ray_242" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_243" site="ray_243" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_244" site="ray_244" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_245" site="ray_245" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_246" site="ray_246" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_247" site="ray_247" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_248" site="ray_248" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_249" site="ray_249" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_250" site="ray_250" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_251" site="ray_251" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_252" site="ray_252" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_253" site="ray_253" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_254" site="ray_254" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_255" site="ray_255" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_256" site="ray_256" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_257" site="ray_257" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_258" site="ray_258" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_259" site="ray_259" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_260" site="ray_260" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_261" site="ray_261" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_262" site="ray_262" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_263" site="ray_263" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_264" site="ray_264" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_265" site="ray_265" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_266" site="ray_266" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_267" site="ray_267" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_268" site="ray_268" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_269" site="ray_269" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_270" site="ray_270" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_271" site="ray_271" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_272" site="ray_272" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_273" site="ray_273" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_274" site="ray_274" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_275" site="ray_275" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_276" site="ray_276" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_277" site="ray_277" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_278" site="ray_278" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_279" site="ray_279" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_280" site="ray_280" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_281" site="ray_281" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_282" site="ray_282" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_283" site="ray_283" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_284" site="ray_284" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_285" site="ray_285" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_286" site="ray_286" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_287" site="ray_287" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_288" site="ray_288" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_289" site="ray_289" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_290" site="ray_290" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_291" site="ray_291" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_292" site="ray_292" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_293" site="ray_293" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_294" site="ray_294" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_295" site="ray_295" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_296" site="ray_296" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_297" site="ray_297" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_298" site="ray_298" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_299" site="ray_299" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_300" site="ray_300" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_301" site="ray_301" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_302" site="ray_302" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_303" site="ray_303" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_304" site="ray_304" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_305" site="ray_305" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_306" site="ray_306" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_307" site="ray_307" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_308" site="ray_308" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_309" site="ray_309" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_310" site="ray_310" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_311" site="ray_311" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_312" site="ray_312" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_313" site="ray_313" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_314" site="ray_314" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_315" site="ray_315" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_316" site="ray_316" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_317" site="ray_317" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_318" site="ray_318" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_319" site="ray_319" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_320" site="ray_320" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_321" site="ray_321" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_322" site="ray_322" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_323" site="ray_323" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_324" site="ray_324" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_325" site="ray_325" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_326" site="ray_326" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_327" site="ray_327" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_328" site="ray_328" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_329" site="ray_329" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_330" site="ray_330" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_331" site="ray_331" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_332" site="ray_332" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_333" site="ray_333" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_334" site="ray_334" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_335" site="ray_335" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_336" site="ray_336" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_337" site="ray_337" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_338" site="ray_338" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_339" site="ray_339" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_340" site="ray_340" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_341" site="ray_341" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_342" site="ray_342" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_343" site="ray_343" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_344" site="ray_344" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_345" site="ray_345" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_346" site="ray_346" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_347" site="ray_347" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_348" site="ray_348" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_349" site="ray_349" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_350" site="ray_350" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_351" site="ray_351" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_352" site="ray_352" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_353" site="ray_353" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_354" site="ray_354" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_355" site="ray_355" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_356" site="ray_356" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_357" site="ray_357" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_358" site="ray_358" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_359" site="ray_359" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_360" site="ray_360" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_361" site="ray_361" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_362" site="ray_362" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_363" site="ray_363" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_364" site="ray_364" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_365" site="ray_365" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_366" site="ray_366" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_367" site="ray_367" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_368" site="ray_368" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_369" site="ray_369" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_370" site="ray_370" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_371" site="ray_371" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_372" site="ray_372" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_373" site="ray_373" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_374" site="ray_374" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_375" site="ray_375" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_376" site="ray_376" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_377" site="ray_377" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_378" site="ray_378" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_379" site="ray_379" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_380" site="ray_380" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_381" site="ray_381" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_382" site="ray_382" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_383" site="ray_383" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_384" site="ray_384" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_385" site="ray_385" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_386" site="ray_386" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_387" site="ray_387" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_388" site="ray_388" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_389" site="ray_389" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_390" site="ray_390" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_391" site="ray_391" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_392" site="ray_392" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_393" site="ray_393" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_394" site="ray_394" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_395" site="ray_395" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_396" site="ray_396" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_397" site="ray_397" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_398" site="ray_398" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_399" site="ray_399" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_400" site="ray_400" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_401" site="ray_401" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_402" site="ray_402" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_403" site="ray_403" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_404" site="ray_404" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_405" site="ray_405" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_406" site="ray_406" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_407" site="ray_407" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_408" site="ray_408" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_409" site="ray_409" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_410" site="ray_410" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_411" site="ray_411" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_412" site="ray_412" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_413" site="ray_413" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_414" site="ray_414" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_415" site="ray_415" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_416" site="ray_416" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_417" site="ray_417" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_418" site="ray_418" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_419" site="ray_419" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_420" site="ray_420" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_421" site="ray_421" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_422" site="ray_422" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_423" site="ray_423" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_424" site="ray_424" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_425" site="ray_425" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_426" site="ray_426" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_427" site="ray_427" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_428" site="ray_428" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_429" site="ray_429" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_430" site="ray_430" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_431" site="ray_431" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_432" site="ray_432" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_433" site="ray_433" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_434" site="ray_434" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_435" site="ray_435" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_436" site="ray_436" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_437" site="ray_437" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_438" site="ray_438" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_439" site="ray_439" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_440" site="ray_440" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_441" site="ray_441" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_442" site="ray_442" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_443" site="ray_443" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_444" site="ray_444" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_445" site="ray_445" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_446" site="ray_446" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_447" site="ray_447" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_448" site="ray_448" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_449" site="ray_449" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_450" site="ray_450" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_451" site="ray_451" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_452" site="ray_452" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_453" site="ray_453" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_454" site="ray_454" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_455" site="ray_455" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_456" site="ray_456" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_457" site="ray_457" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_458" site="ray_458" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_459" site="ray_459" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_460" site="ray_460" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_461" site="ray_461" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_462" site="ray_462" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_463" site="ray_463" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_464" site="ray_464" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_465" site="ray_465" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_466" site="ray_466" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_467" site="ray_467" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_468" site="ray_468" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_469" site="ray_469" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_470" site="ray_470" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_471" site="ray_471" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_472" site="ray_472" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_473" site="ray_473" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_474" site="ray_474" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_475" site="ray_475" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_476" site="ray_476" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_477" site="ray_477" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_478" site="ray_478" cutoff="25.0"/>
+    <rangefinder name="lidar_ray_479" site="ray_479" cutoff="25.0"/>
+  </sensor>
+
+</mujoco>

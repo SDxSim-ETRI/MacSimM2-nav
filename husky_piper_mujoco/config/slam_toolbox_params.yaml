@@ -1,0 +1,95 @@
+# ============================================================================
+#  slam_toolbox (online async) parameters for husky_piper_mujoco
+# ============================================================================
+#  Builds a 2D occupancy map from the MuJoCo LiDAR (/scan) while the robot is
+#  driven around. Publishes /map and the map->odom TF correction.
+#
+#  Sensor facts (from the mujoco lidar_sensor): /scan @ 25 Hz, frame scan_frame,
+#  270 deg FOV, range 0.05-25 m.  use_sim_time is forced true in the launch.
+# ============================================================================
+slam_toolbox:
+  ros__parameters:
+    # ---- Frames / topics ----
+    odom_frame: odom
+    map_frame: map
+    # base_link이 아니라 base_footprint여야 한다. slam_toolbox는 z=0인 2D 자세에
+    # odom->base_frame TF를 곱해 map->odom을 계산하므로, base_link(= base_footprint
+    # 위 0.1625m)를 쓰면 map->odom에 z=-0.1625가 섞여 map 프레임이 통째로 뜬다.
+    # (nav2_params.yaml의 robot_base_frame, ekf.yaml의 base_link_frame과도 일치)
+    base_frame: base_footprint
+    scan_topic: /scan
+    use_map_saver: true
+    mode: mapping                     # mapping | localization
+
+    # ---- Map / update rates ----
+    resolution: 0.05                  # metres per cell
+    # 맵 갱신 주기. 줄이면 맵이 빨리 반영되지만 CPU 부하가 늘어난다.
+    map_update_interval: 1.5
+    transform_publish_period: 0.02    # s (50 Hz map->odom TF)
+    transform_timeout: 1.5            # 1.0 → 1.5: TF 지연 허용 (더 여유있게)
+    tf_buffer_duration: 30.0
+    minimum_time_interval: 0.2        # 0.1 → 0.2: 5Hz 처리 (541 rays는 과부하)
+    # tf2 message filter(스캔이 odom TF를 기다리는 대기열)의 크기.
+    # **Humble slam_toolbox(2.6.10)에서 이 대기열을 정하는 파라미터는 이것뿐이다.**
+    # 예전에 여기 적었던 message_filter_queue_size(300 → 500 → 50)는 이 버전에
+    # 없는 파라미터라 아무 효과가 없었고, 실제 크기는 기본값 1이었다.
+    # 1칸이면 직전 스캔이 EKF TF(30Hz)를 기다리는 중에 새 스캔이 올 때 직전
+    # 스캔이 버려진다 -- 스캔/TF 주기가 어긋나 시뮬 ~2.5초마다
+    # "Message Filter dropping ... queue is full"이 찍혔다(스캔의 ~0.8%).
+    # 5칸이면 그 겹침을 흡수하고(격리 도메인에서 54초간 드롭 0건 확인),
+    # 대기 지연은 스캔 5개치(~0.1~0.2초)로 묶인다. 크게 키우지는 말 것 --
+    # slam이 못 따라갈 때 스캔이 쌓였다가 뒤늦게 배달되어 map->odom이 과거에 머문다.
+    # (기동 후 map->odom이 수십 초 멈추는 증상은 큐가 아니라 tf2_ros 0.25.23
+    #  데드락이었다 -- 루트 CLAUDE.md 주의사항 참고.)
+    scan_queue_size: 5                # 기본 1 → 5
+
+    # ---- LiDAR range ----
+    min_laser_range: 0.05
+    # 20.0 → 5.0: 프론티어 탐색이 구석까지 들어가게 하려는 의도적 축소.
+    #
+    # 20 m로 두면 방 문턱에 서는 순간 LiDAR가 방 전체를 "알려진" 상태로 만들어
+    # 프론티어가 사라진다. 그러면 로봇은 벽 근처에 가본 적도 없는데 그 방을
+    # 다 탐색한 것으로 처리된다. 정작 물체를 찾는 것은 카메라인데,
+    # frame_camera는 HFOV 69°에 리모컨 크기 기준 실질 3~5 m밖에 못 본다.
+    # 맵이 채워지는 범위를 카메라 유효거리에 맞춰야 탐색 경로가 실제 탐지
+    # 커버리지와 일치한다.
+    #
+    # 대가: 스캔 매칭에 쓸 장거리 특징이 줄어 맵 드리프트/루프클로저 품질이
+    #       떨어질 수 있다. 불안정하면 8.0 → 6.0 순으로 다시 올릴 것.
+    # 주의: Nav2 obstacle_layer는 /scan 원본을 자체 raytrace_max_range(10.0)로
+    #       쓰므로 이 값과 무관하다 -- 장애물 회피는 영향받지 않는다.
+    max_laser_range: 5.0              # 센서 자체는 25 m (MJCF cutoff)
+
+    # ---- Scan-matching / keyframe thresholds ----
+    minimum_travel_distance: 0.3      # m before a new scan is added
+    minimum_travel_heading: 0.3       # rad before a new scan is added
+    scan_buffer_size: 20              # 10 → 20: 더 많은 스캔 버퍼링 (541 rays)
+    scan_buffer_maximum_scan_distance: 10.0
+
+    # ---- Loop closure ----
+    do_loop_closing: true
+    loop_search_maximum_distance: 3.0
+    loop_match_minimum_chain_size: 10
+    loop_match_minimum_response_coarse: 0.35
+    loop_match_minimum_response_fine: 0.45
+
+    # ---- Correlation / scan matcher ----
+    use_scan_matching: true
+    use_scan_barycenter: true
+    link_match_minimum_response_fine: 0.1
+    link_scan_maximum_distance: 1.5
+    correlation_search_space_dimension: 0.5
+    correlation_search_space_resolution: 0.01
+    correlation_search_space_smear_deviation: 0.1
+
+    # ---- Solver ----
+    solver_plugin: solver_plugins::CeresSolver
+    ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
+    ceres_preconditioner: SCHUR_JACOBI
+    ceres_trust_strategy: LEVENBERG_MARQUARDT
+    ceres_dogleg_type: TRADITIONAL_DOGLEG
+    ceres_loss_function: None
+
+    debug_logging: false
+    throttle_scans: 4                 # 2 → 4: 541 rays (25 Hz → 6.25 Hz 처리)
+    enable_interactive_mode: true

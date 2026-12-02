@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<!--
+  ros2_control hardware description for .
+
+  This fragment is intentionally kept OUT of the pure robot model
+  (urdf/husky_piper.urdf) so the model stays reusable. The launch file
+  splices this <ros2_control> element into the URDF right before </robot>
+  to produce the robot_description used by mujoco_ros2_control.
+
+  The MujocoSystem plugin (from the mujoco_ros2_control package) is the
+  hardware interface that bridges every declared joint to the MuJoCo
+  simulation. Interface sets below MUST stay consistent with
+  config/husky_piper_controllers.yaml.
+-->
+<ros2_control name="MujocoSystem" type="system">
+  <hardware>
+    <plugin>mujoco_ros2_control/MujocoSystem</plugin>
+  </hardware>
+
+  <!-- ===== Piper 6-DOF arm ===== -->
+  <!-- Driven by piper_joint_trajectory_controller (position + velocity cmd) -->
+  <joint name="joint1">
+    <command_interface name="position"/>
+    <command_interface name="velocity"/>
+    <state_interface name="position"/>
+  </joint>
+  <joint name="joint2">
+    <command_interface name="position"/>
+    <command_interface name="velocity"/>
+    <state_interface name="position"/>
+  </joint>
+  <joint name="joint3">
+    <command_interface name="position"/>
+    <command_interface name="velocity"/>
+    <state_interface name="position"/>
+  </joint>
+  <joint name="joint4">
+    <command_interface name="position"/>
+    <command_interface name="velocity"/>
+    <state_interface name="position"/>
+  </joint>
+  <joint name="joint5">
+    <command_interface name="position"/>
+    <command_interface name="velocity"/>
+    <state_interface name="position"/>
+  </joint>
+  <joint name="joint6">
+    <command_interface name="position"/>
+    <command_interface name="velocity"/>
+    <state_interface name="position"/>
+  </joint>
+
+  <!-- ===== Gripper ===== -->
+  <!-- joint7 is the commanded finger; joint8 mimics it (state only) -->
+  <joint name="joint7">
+    <command_interface name="position"/>
+    <command_interface name="velocity"/>
+    <state_interface name="position"/>
+  </joint>
+  <joint name="joint8">
+    <state_interface name="position"/>
+  </joint>
+
+  <!-- ===== Husky 4-wheel skid-steer base ===== -->
+  <!-- Driven by diff_drive_controller (velocity cmd) -->
+  <joint name="front_left_wheel">
+    <command_interface name="velocity"/>
+    <state_interface name="position"/>
+    <state_interface name="velocity"/>
+  </joint>
+  <joint name="front_right_wheel">
+    <command_interface name="velocity"/>
+    <state_interface name="position"/>
+    <state_interface name="velocity"/>
+  </joint>
+  <joint name="rear_left_wheel">
+    <command_interface name="velocity"/>
+    <state_interface name="position"/>
+    <state_interface name="velocity"/>
+  </joint>
+  <joint name="rear_right_wheel">
+    <command_interface name="velocity"/>
+    <state_interface name="position"/>
+    <state_interface name="velocity"/>
+  </joint>
+</ros2_control>

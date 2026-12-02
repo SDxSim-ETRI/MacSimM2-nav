@@ -1,0 +1,69 @@
+# ekf.yaml — robot_localization EKF: 바퀴 오도메트리 + IMU 자이로 융합
+#
+# 목적: Husky는 4륜 스키드 스티어인데 diff_drive_controller(2륜 차동구동 모델)로
+#       오도메트리를 계산해, 회전 시 바퀴 슬립(scrub)으로 yaw가 크게 틀어진다.
+#       이 때문에 탐색 중 지도가 여러 각도로 겹쳐 뭉개진다.
+#
+# 해결: 전진속도(vx)는 바퀴 오도메트리에서, 회전(yaw-rate=vyaw)은 슬립의 영향을
+#       받지 않는 IMU 자이로에서 가져와 EKF로 융합한다. EKF가 최종 odom->base_link
+#       TF와 /odom(=/odometry/filtered remap)을 발행한다.
+#
+# 입력:
+#   odom0 = /diff_drive_controller/odom   (enable_odom_tf: false, 토픽만 발행)
+#   imu0  = /base_link_imu_sensor/imu     (mujoco_ros2_control gyro/accel, frame=base_link)
+
+ekf_filter_node:
+  ros__parameters:
+    use_sim_time: true
+
+    frequency: 30.0
+    sensor_timeout: 0.1
+    two_d_mode: true          # 실내 평면 주행: z/roll/pitch 및 그 속도를 0으로 고정 → 안정화
+    publish_tf: true          # odom -> base_link TF 발행 (diff_drive 대신 EKF가 담당)
+    publish_acceleration: false
+
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_footprint
+    world_frame: odom         # odom 프레임에서 필터링 (map->odom 보정은 SLAM/AMCL 담당)
+
+    # ---- 바퀴 오도메트리: 전진속도 vx 만 융합 (yaw/vyaw는 슬립으로 부정확 → 제외) ----
+    odom0: /diff_drive_controller/odom
+    # 순서: x, y, z, roll, pitch, yaw, vx, vy, vz, vroll, vpitch, vyaw, ax, ay, az
+    odom0_config: [false, false, false,
+                   false, false, false,
+                   true,  false, false,
+                   false, false, false,
+                   false, false, false]
+    odom0_differential: false
+    odom0_relative: false
+    odom0_queue_size: 10
+
+    # ---- IMU: 자이로 yaw-rate(vyaw)만 융합 (방향 quaternion 미제공, 가속도 미사용) ----
+    imu0: /base_link_imu_sensor/imu
+    imu0_config: [false, false, false,
+                  false, false, false,
+                  false, false, false,
+                  false, false, true,
+                  false, false, false]
+    imu0_differential: false
+    imu0_relative: false
+    imu0_queue_size: 10
+    imu0_remove_gravitational_acceleration: true
+
+    # 프로세스 노이즈 (기본값 기반, 평면 주행 위주). 대각만 사용.
+    process_noise_covariance: [0.05, 0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,   0.0,   0.0,   0.0,  0.0,  0.0,
+                               0.0,  0.05, 0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,   0.0,   0.0,   0.0,  0.0,  0.0,
+                               0.0,  0.0,  0.06, 0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,   0.0,   0.0,   0.0,  0.0,  0.0,
+                               0.0,  0.0,  0.0,  0.03, 0.0,  0.0,  0.0,  0.0,  0.0,  0.0,   0.0,   0.0,   0.0,  0.0,  0.0,
+                               0.0,  0.0,  0.0,  0.0,  0.03, 0.0,  0.0,  0.0,  0.0,  0.0,   0.0,   0.0,   0.0,  0.0,  0.0,
+                               0.0,  0.0,  0.0,  0.0,  0.0,  0.06, 0.0,  0.0,  0.0,  0.0,   0.0,   0.0,   0.0,  0.0,  0.0,
+                               0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.025,0.0,  0.0,  0.0,   0.0,   0.0,   0.0,  0.0,  0.0,
+                               0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.025,0.0,  0.0,   0.0,   0.0,   0.0,  0.0,  0.0,
+                               0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.04, 0.0,   0.0,   0.0,   0.0,  0.0,  0.0,
+                               0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.01,  0.0,   0.0,   0.0,  0.0,  0.0,
+                               0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,   0.01,  0.0,   0.0,  0.0,  0.0,
+                               0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,   0.0,   0.02,  0.0,  0.0,  0.0,
+                               0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,   0.0,   0.0,   0.01, 0.0,  0.0,
+                               0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,   0.0,   0.0,   0.0,  0.01, 0.0,
+                               0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,  0.0,   0.0,   0.0,   0.0,  0.0,  0.015]

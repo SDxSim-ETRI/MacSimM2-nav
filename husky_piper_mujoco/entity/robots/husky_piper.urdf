@@ -1,0 +1,1086 @@
+<?xml version="1.0"?>
+<robot name="HuskyA300_Piper">
+  <link name="base_footprint">
+  </link>  
+  <joint name="base_footprint_joint" type="fixed">
+    <origin xyz="0 0 0.1625" rpy="0 0 0"/>
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+  </joint>
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/Husky-A300/meshes/a300/attachments/top_plate.obj"/>
+      </geometry>
+      <material name="base_link_material_0">
+        <color rgba="0.231 0.231 0.231 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/Husky-A300/meshes/a300/chassis.obj"/>
+      </geometry>
+      <material name="base_link_material_1">
+        <color rgba="0.231 0.231 0.231 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/Husky-A300/meshes/a300/status_lights.obj"/>
+      </geometry>
+      <material name="base_link_material_2">
+        <color rgba="0.6 0.6 0.6 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/Husky-A300/meshes/a300/livery.obj"/>
+      </geometry>
+      <material name="base_link_material_3">
+        <color rgba="0.8 0.8 0.0 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.091" rpy="3.141592653589793 0.0 3.141592653589793"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/Husky-A300/meshes/a300/attachments/bumper.obj"/>
+      </geometry>
+      <material name="base_link_material_4">
+        <color rgba="0.2 0.2 0.2 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0.05 0 0.091" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/Husky-A300/meshes/a300/attachments/bumper.obj"/>
+      </geometry>
+      <material name="base_link_material_5">
+        <color rgba="0.2 0.2 0.2 1"/>
+      </material>
+    </visual>
+  </link>
+  <link name="front_left_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="2.637"/>
+      <inertia ixx="0.04411" ixy="0" ixz="0" iyy="0.02467" iyz="0" izz="0.02467"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0.0 0.0 3.141592653589793"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/Husky-A300/meshes/a300/outdoor.stl"/>
+      </geometry>
+      <material name="front_left_wheel_material_0">
+        <color rgba="0.231 0.231 0.231 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <link name="front_right_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="2.637"/>
+      <inertia ixx="0.04411" ixy="0" ixz="0" iyy="0.02467" iyz="0" izz="0.02467"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0.0 0.0 3.141592653589793"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/Husky-A300/meshes/a300/outdoor.stl"/>
+      </geometry>
+      <material name="front_right_wheel_material_0">
+        <color rgba="0.231 0.231 0.231 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <link name="rear_left_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="2.637"/>
+      <inertia ixx="0.04411" ixy="0" ixz="0" iyy="0.02467" iyz="0" izz="0.02467"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0.0 0.0 3.141592653589793"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/Husky-A300/meshes/a300/outdoor.stl"/>
+      </geometry>
+      <material name="rear_left_wheel_material_0">
+        <color rgba="0.231 0.231 0.231 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <link name="rear_right_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="2.637"/>
+      <inertia ixx="0.04411" ixy="0" ixz="0" iyy="0.02467" iyz="0" izz="0.02467"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0.0 0.0 3.141592653589793"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/Husky-A300/meshes/a300/outdoor.stl"/>
+      </geometry>
+      <material name="rear_right_wheel_material_0">
+        <color rgba="0.231 0.231 0.231 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <link name="single_frame">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/Husky-A300/meshes/roas/single_frame_base.stl"/>
+      </geometry>
+      <material name="single_frame_material_0">
+        <color rgba="0.231 0.231 0.231 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/Husky-A300/meshes/roas/single_frame_structure1_1m.stl"/>
+      </geometry>
+      <material name="single_frame_material_1">
+        <color rgba="0.231 0.231 0.231 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/Husky-A300/meshes/roas/single_frame_structure2.stl"/>
+      </geometry>
+      <material name="single_frame_material_2">
+        <color rgba="0.231 0.231 0.231 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <link name="frame_camera">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.7921107691426879 0.0 1.5707963267948966"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/Husky-A300/meshes/realsense2/d435.obj"/>
+      </geometry>
+      <material name="frame_camera_material_0">
+        <color rgba="0.6 0.6 0.6 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <link name="laser_frame">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.01"/>
+      </geometry>
+      <material name="laser_frame_material">
+        <color rgba="0.5 0.5 0.5 1"/>
+      </material>
+    </visual>
+  </link>
+  <link name="scan_frame">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.01"/>
+      </geometry>
+      <material name="scan_frame_material">
+        <color rgba="0.5 0.5 0.5 1"/>
+      </material>
+    </visual>
+  </link>
+  <link name="base_piper">
+    <inertial>
+      <origin xyz="-0.00979275 1.82906e-06 0.04101" rpy="0 0 0"/>
+      <mass value="0.162549"/>
+      <inertia ixx="0.000269445" ixy="0" ixz="0" iyy="0.000227478" iyz="0" izz="0.000221437"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/base_link.stl"/>
+      </geometry>
+      <material name="base_piper_material_0">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <link name="link1">
+    <inertial>
+      <origin xyz="0.00131676 0.000310289 -0.00922875" rpy="0 0 0"/>
+      <mass value="0.097868"/>
+      <inertia ixx="9.25942e-05" ixy="0" ixz="0" iyy="8.3083e-05" iyz="0" izz="7.69469e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link1.stl"/>
+      </geometry>
+      <material name="link1_material_0">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <link name="link2">
+    <inertial>
+      <origin xyz="0.148794 -0.00242027 0.00175155" rpy="0 0 0"/>
+      <mass value="0.290889"/>
+      <inertia ixx="0.00177549" ixy="0" ixz="0" iyy="0.00173142" iyz="0" izz="0.00014552"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_0.obj"/>
+      </geometry>
+      <material name="link2_material_0">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_1.obj"/>
+      </geometry>
+      <material name="link2_material_1">
+        <color rgba="0.14 0.14 0.14 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_2.obj"/>
+      </geometry>
+      <material name="link2_material_2">
+        <color rgba="0.14 0.14 0.14 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_3.obj"/>
+      </geometry>
+      <material name="link2_material_3">
+        <color rgba="0.086 0.086 0.086 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_4.obj"/>
+      </geometry>
+      <material name="link2_material_4">
+        <color rgba="0.086 0.086 0.086 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_5.obj"/>
+      </geometry>
+      <material name="link2_material_5">
+        <color rgba="0.82 0.15 0.15 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_6.obj"/>
+      </geometry>
+      <material name="link2_material_6">
+        <color rgba="0.086 0.086 0.086 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_7.obj"/>
+      </geometry>
+      <material name="link2_material_7">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_8.obj"/>
+      </geometry>
+      <material name="link2_material_8">
+        <color rgba="0.82 0.15 0.15 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_9.obj"/>
+      </geometry>
+      <material name="link2_material_9">
+        <color rgba="0.82 0.15 0.15 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_10.obj"/>
+      </geometry>
+      <material name="link2_material_10">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_11.obj"/>
+      </geometry>
+      <material name="link2_material_11">
+        <color rgba="0.82 0.15 0.15 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_12.obj"/>
+      </geometry>
+      <material name="link2_material_12">
+        <color rgba="0.82 0.15 0.15 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_13.obj"/>
+      </geometry>
+      <material name="link2_material_13">
+        <color rgba="0.82 0.15 0.15 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_14.obj"/>
+      </geometry>
+      <material name="link2_material_14">
+        <color rgba="0.82 0.15 0.15 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_15.obj"/>
+      </geometry>
+      <material name="link2_material_15">
+        <color rgba="0.82 0.15 0.15 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_16.obj"/>
+      </geometry>
+      <material name="link2_material_16">
+        <color rgba="0.82 0.15 0.15 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_17.obj"/>
+      </geometry>
+      <material name="link2_material_17">
+        <color rgba="0.82 0.15 0.15 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_18.obj"/>
+      </geometry>
+      <material name="link2_material_18">
+        <color rgba="0.82 0.15 0.15 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_19.obj"/>
+      </geometry>
+      <material name="link2_material_19">
+        <color rgba="0.82 0.15 0.15 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_20.obj"/>
+      </geometry>
+      <material name="link2_material_20">
+        <color rgba="0.82 0.15 0.15 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_21.obj"/>
+      </geometry>
+      <material name="link2_material_21">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_22.obj"/>
+      </geometry>
+      <material name="link2_material_22">
+        <color rgba="0.82 0.15 0.15 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_23.obj"/>
+      </geometry>
+      <material name="link2_material_23">
+        <color rgba="0.82 0.15 0.15 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_24.obj"/>
+      </geometry>
+      <material name="link2_material_24">
+        <color rgba="0.82 0.15 0.15 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_25.obj"/>
+      </geometry>
+      <material name="link2_material_25">
+        <color rgba="0.086 0.086 0.086 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_26.obj"/>
+      </geometry>
+      <material name="link2_material_26">
+        <color rgba="0.82 0.15 0.15 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_27.obj"/>
+      </geometry>
+      <material name="link2_material_27">
+        <color rgba="0.14 0.14 0.14 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_28.obj"/>
+      </geometry>
+      <material name="link2_material_28">
+        <color rgba="0.14 0.14 0.14 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_29.obj"/>
+      </geometry>
+      <material name="link2_material_29">
+        <color rgba="0.14 0.14 0.14 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_30.obj"/>
+      </geometry>
+      <material name="link2_material_30">
+        <color rgba="0.14 0.14 0.14 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link2_31.obj"/>
+      </geometry>
+      <material name="link2_material_31">
+        <color rgba="0.85 0.85 0.85 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <link name="link3">
+    <inertial>
+      <origin xyz="-0.0996835 0.0349477 0.000508026" rpy="0 0 0"/>
+      <mass value="0.290848"/>
+      <inertia ixx="0.000241946" ixy="0" ixz="0" iyy="0.000222224" iyz="0" izz="0.000100384"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_0.obj"/>
+      </geometry>
+      <material name="link3_material_0">
+        <color rgba="0.14 0.14 0.14 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_1.obj"/>
+      </geometry>
+      <material name="link3_material_1">
+        <color rgba="0.82 0.15 0.15 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_2.obj"/>
+      </geometry>
+      <material name="link3_material_2">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_3.obj"/>
+      </geometry>
+      <material name="link3_material_3">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_4.obj"/>
+      </geometry>
+      <material name="link3_material_4">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_5.obj"/>
+      </geometry>
+      <material name="link3_material_5">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_7.obj"/>
+      </geometry>
+      <material name="link3_material_6">
+        <color rgba="0.14 0.14 0.14 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_8.obj"/>
+      </geometry>
+      <material name="link3_material_7">
+        <color rgba="1.0 1.0 1.0 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_9.obj"/>
+      </geometry>
+      <material name="link3_material_8">
+        <color rgba="0.82 0.15 0.15 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_10.obj"/>
+      </geometry>
+      <material name="link3_material_9">
+        <color rgba="1.0 1.0 1.0 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_11.obj"/>
+      </geometry>
+      <material name="link3_material_10">
+        <color rgba="1.0 1.0 1.0 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_12.obj"/>
+      </geometry>
+      <material name="link3_material_11">
+        <color rgba="1.0 1.0 1.0 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_13.obj"/>
+      </geometry>
+      <material name="link3_material_12">
+        <color rgba="1.0 1.0 1.0 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_14.obj"/>
+      </geometry>
+      <material name="link3_material_13">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_15.obj"/>
+      </geometry>
+      <material name="link3_material_14">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_16.obj"/>
+      </geometry>
+      <material name="link3_material_15">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_17.obj"/>
+      </geometry>
+      <material name="link3_material_16">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_18.obj"/>
+      </geometry>
+      <material name="link3_material_17">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_19.obj"/>
+      </geometry>
+      <material name="link3_material_18">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_20.obj"/>
+      </geometry>
+      <material name="link3_material_19">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_21.obj"/>
+      </geometry>
+      <material name="link3_material_20">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_22.obj"/>
+      </geometry>
+      <material name="link3_material_21">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_23.obj"/>
+      </geometry>
+      <material name="link3_material_22">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_24.obj"/>
+      </geometry>
+      <material name="link3_material_23">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_25.obj"/>
+      </geometry>
+      <material name="link3_material_24">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_26.obj"/>
+      </geometry>
+      <material name="link3_material_25">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_27.obj"/>
+      </geometry>
+      <material name="link3_material_26">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link3_28.obj"/>
+      </geometry>
+      <material name="link3_material_27">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <link name="link4">
+    <inertial>
+      <origin xyz="0.000276465 -0.00102804 -0.00472831" rpy="0 0 0"/>
+      <mass value="0.127087"/>
+      <inertia ixx="4.87057e-05" ixy="0" ixz="0" iyy="4.10595e-05" iyz="0" izz="3.82001e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link4_2.obj"/>
+      </geometry>
+      <material name="link4_material_0">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link4_3.obj"/>
+      </geometry>
+      <material name="link4_material_1">
+        <color rgba="0.14 0.14 0.14 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link4_4.obj"/>
+      </geometry>
+      <material name="link4_material_2">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link4_5.obj"/>
+      </geometry>
+      <material name="link4_material_3">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link4_6.obj"/>
+      </geometry>
+      <material name="link4_material_4">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <link name="link5">
+    <inertial>
+      <origin xyz="8.82262e-05 0.0566829 -0.0019612" rpy="0 0 0"/>
+      <mass value="0.144711"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link5_2.obj"/>
+      </geometry>
+      <material name="link5_material_0">
+        <color rgba="0.0 0.0 0.0 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link5_3.obj"/>
+      </geometry>
+      <material name="link5_material_1">
+        <color rgba="0.0 0.0 0.0 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link5_4.obj"/>
+      </geometry>
+      <material name="link5_material_2">
+        <color rgba="0.14 0.14 0.14 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link5_5.obj"/>
+      </geometry>
+      <material name="link5_material_3">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link5_6.obj"/>
+      </geometry>
+      <material name="link5_material_4">
+        <color rgba="0.98 0.98 0.98 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link5_7.obj"/>
+      </geometry>
+      <material name="link5_material_5">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link5_8.obj"/>
+      </geometry>
+      <material name="link5_material_6">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <link name="link6">
+    <inertial>
+      <origin xyz="0.0010312 0.0121761 0.0315481" rpy="0 0 0"/>
+      <mass value="1.2"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0.0 0.0 1.5708005694372709"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link6.stl"/>
+      </geometry>
+      <material name="link6_material_0">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <link name="gripper_mount">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/Husky-A300/meshes/roas/D435_gripper_mount.stl"/>
+      </geometry>
+      <material name="gripper_mount_material_0">
+        <color rgba="0.2 0.2 0.2 1"/>
+      </material>
+    </visual>
+  </link>
+  <link name="gripper_camera">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.7921107691426879 0.0 1.5707963267948966"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/Husky-A300/meshes/realsense2/d435.obj"/>
+      </geometry>
+      <material name="gripper_camera_material_0">
+        <color rgba="0.6 0.6 0.6 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <link name="link7">
+    <inertial>
+      <origin xyz="-0.000277778 -0.0467673 -0.00921029" rpy="0 0 0"/>
+      <mass value="0.0264823"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link7.stl"/>
+      </geometry>
+      <material name="link7_material_0">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <link name="link8">
+    <inertial>
+      <origin xyz="0.000277817 0.0467674 -0.0092103" rpy="0 0 0"/>
+      <mass value="0.0264822"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://husky_piper_mujoco/entity/robots/agilex_piper/assets/link8.stl"/>
+      </geometry>
+      <material name="link8_material_0">
+        <color rgba="0.59 0.59 0.59 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="front_left_wheel" type="continuous">
+    <origin xyz="0.256 0.2854 0.03282" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="front_left_wheel"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+  <joint name="front_right_wheel" type="continuous">
+    <origin xyz="0.256 -0.2854 0.03282" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="front_right_wheel"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+  <joint name="rear_left_wheel" type="continuous">
+    <origin xyz="-0.256 0.2854 0.03282" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="rear_left_wheel"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+  <joint name="rear_right_wheel" type="continuous">
+    <origin xyz="-0.256 -0.2854 0.03282" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="rear_right_wheel"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+  <joint name="base_link_to_single_frame_fixed" type="fixed">
+    <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="single_frame"/>
+  </joint>
+  <joint name="single_frame_to_frame_camera_fixed" type="fixed">
+    <origin xyz="-0.0457 0.0 0.915" rpy="0 0 0"/>
+    <parent link="single_frame"/>
+    <child link="frame_camera"/>
+  </joint>
+  <joint name="single_frame_to_laser_frame_fixed" type="fixed">
+    <origin xyz="0.47 0.0 0.18605" rpy="3.141592653589793 0.0 0.0"/>
+    <parent link="single_frame"/>
+    <child link="laser_frame"/>
+  </joint>
+  <joint name="single_frame_to_scan_frame_fixed" type="fixed">
+    <origin xyz="0.47 0.0 0.18605" rpy="0 0 0"/>
+    <parent link="single_frame"/>
+    <child link="scan_frame"/>
+  </joint>
+  <joint name="base_link_to_base_piper_fixed" type="fixed">
+    <origin xyz="0.31 0.0 0.52" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="base_piper"/>
+  </joint>
+  <joint name="joint1" type="revolute">
+    <origin xyz="0.0 0.0 0.123" rpy="0.0 0.0 -1.5708005694372709"/>
+    <parent link="base_piper"/>
+    <child link="link1"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.618" upper="2.618" effort="100" velocity="1.0"/>
+  </joint>
+  <joint name="joint2" type="revolute">
+    <origin xyz="0.0 0.0 0.0" rpy="1.5708003267948967 8.000045070843953e-12 -1.5708003267948967"/>
+    <parent link="link1"/>
+    <child link="link2"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="0.0" upper="3.14" effort="100" velocity="1.0"/>
+  </joint>
+  <joint name="joint3" type="revolute">
+    <origin xyz="0.28358 0.028726 0.0" rpy="0.0 0.0 0.10095010107875461"/>
+    <parent link="link2"/>
+    <child link="link3"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.697" upper="0.0" effort="100" velocity="1.0"/>
+  </joint>
+  <joint name="joint4" type="revolute">
+    <origin xyz="-0.24221 0.068514 0.0" rpy="-1.5707994074809541 7.136973182442825e-07 1.3825998089995861"/>
+    <parent link="link3"/>
+    <child link="link4"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.832" upper="1.832" effort="100" velocity="1.0"/>
+  </joint>
+  <joint name="joint5" type="revolute">
+    <origin xyz="0.0 0.0 0.0" rpy="1.5708005694372709 0.0 0.0"/>
+    <parent link="link4"/>
+    <child link="link5"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.22" upper="1.22" effort="100" velocity="1.0"/>
+  </joint>
+  <joint name="joint6" type="revolute">
+    <origin xyz="0.0 0.091 0.0014165" rpy="1.5707920841525225 0.0 -3.141592653589793"/>
+    <parent link="link5"/>
+    <child link="link6"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14" upper="3.14" effort="100" velocity="1.0"/>
+  </joint>
+  <joint name="link6_to_gripper_mount_fixed" type="fixed">
+    <origin xyz="0.0 0.0 0.0439" rpy="0.0 -1.5707963057214724 0.0"/>
+    <parent link="link6"/>
+    <child link="gripper_mount"/>
+  </joint>
+  <joint name="gripper_mount_to_gripper_camera_fixed" type="fixed">
+    <origin xyz="0.015 0.0 0.0664" rpy="0 0 0"/>
+    <parent link="gripper_mount"/>
+    <child link="gripper_camera"/>
+  </joint>
+  <joint name="joint7" type="prismatic">
+    <origin xyz="0.0 0.0 0.13503" rpy="1.5708005694372709 -2.7740222061507688e-14 3.1415925999999876"/>
+    <parent link="link6"/>
+    <child link="link7"/>
+    <axis xyz="0 0 -1"/>
+    <limit lower="0.0" upper="0.035" effort="100" velocity="1.0"/>
+  </joint>
+  <joint name="joint8" type="prismatic">
+    <origin xyz="0.0 0.0 0.13503" rpy="-1.5708005694372709 2.7740222061507688e-14 3.1415925999999876"/>
+    <parent link="link6"/>
+    <child link="link8"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.035" upper="0.0" effort="100" velocity="1.0"/>
+    <mimic joint="joint7" multiplier="-1"/>
+  </joint>
+</robot>

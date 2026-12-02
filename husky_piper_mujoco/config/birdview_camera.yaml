@@ -1,0 +1,17 @@
+# birdview 카메라 노드 전용 파라미터 (husky_nav2.launch.py가 mujoco 노드에 넘긴다).
+#
+# depth camera 플러그인은 MJCF 카메라마다 카메라 이름의 노드를 하나씩 만들고
+# (mujoco_ros2_control_plugin.cpp), 해상도/발행 여부는 그 노드의 파라미터다
+# (mujoco_rgbd_camera_parameters.yaml, 기본 1280x720). 노드 이름으로 스코프를
+# 잡았으므로 frame_camera/gripper_camera에는 영향이 없다.
+#
+# birdview는 시연 영상 녹화 전용이라 컬러만 Full HD로 발행한다.
+# MJCF <global offwidth="1920" offheight="1080">가 오프스크린 버퍼 상한이므로
+# 그 이상으로 올리려면 small-house_husky.xml의 offwidth/offheight도 함께 키울 것.
+# 렌더링은 구독자가 있을 때만 돌므로(녹화 중이 아니면 비용 없음) 켜 두어도 된다.
+/birdview:
+  ros__parameters:
+    width: 1920
+    height: 1080
+    depth_image: false
+    point_cloud: false

@@ -1,0 +1,9 @@
+d435.obj, d435_collision.stl
+Source: https://github.com/realsenseai/realsense-ros (formerly IntelRealSense/realsense-ros),
+        realsense2_description/meshes/d435.dae
+License: Apache License 2.0 (see LICENSE in this directory)
+Upstream third-party notices: https://github.com/realsenseai/realsense-ros/blob/ros2-master/NOTICE.md
+Modifications by ETRI (Electronics and Telecommunications Research Institute), 2026:
+  - d435.dae converted to Wavefront OBJ (d435.obj) for MuJoCo
+  - d435_collision.stl derived as a simplified collision mesh
+RealSense is a trademark of its respective owner; its use here does not imply endorsement.

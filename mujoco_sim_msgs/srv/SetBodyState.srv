@@ -1,0 +1,7 @@
+# body의 자세를 설정한다. body의 첫 조인트가 free joint일 때만 성공한다
+# (자유 물체, free joint를 가진 로봇 베이스). qpos에 pose를, qvel에 twist를 쓰고 mj_forward를 부른다.
+# orientation이 영 쿼터니언이면 자세는 유지하고 위치만 바꾼다.
+BodyState state
+---
+bool success
+string message              # 실패 사유 (body 없음 / free joint 아님)

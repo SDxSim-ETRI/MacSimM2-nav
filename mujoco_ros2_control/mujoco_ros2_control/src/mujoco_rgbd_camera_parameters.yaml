@@ -1,0 +1,71 @@
+# Copyright (c) 2023, DFKI GmbH
+#
+# Licensed under the BSD-3-Clause license
+#
+# [Modifications]
+# Copyright 2026 ETRI (Electronics and Telecommunications Research Institute)
+# Modified by SHO.LEE on 2026-07-24: 기본 해상도를 640x480 → 1280x720(16:9)으로 변경, show_camera_window
+#     파라미터 추가
+
+mujoco_rgbd_camera:
+  width: {
+    type: int,
+    default_value: 1280,  # 2026-07-24: HD resolution with 16:9 aspect ratio (matches MJCF camera)
+    # default_value: 1920,  # Full HD too slow for real-time initialization
+    # default_value: 640,  # Old 4:3 ratio caused vertical stretching
+    read_only: true,
+    description: "x resolution of created cameras",
+    validation: {
+      gt: [ 0 ]
+    }
+  }
+
+  height: {
+    type: int,
+    default_value: 720,  # 2026-07-24: HD resolution with 16:9 aspect ratio (matches MJCF camera)
+    # default_value: 1080,  # Full HD too slow for real-time initialization
+    # default_value: 480,  # Old 4:3 ratio caused vertical stretching
+    read_only: true,
+    description: "y resolution of created cameras",
+    validation: {
+      gt: [ 0 ]
+    }
+  }
+
+  frequency: {
+    type: double,
+    default_value: 25.0,
+    read_only: true,
+    description: "publish frequency of the camera",
+    validation: {
+      gt: [ 0.0 ]
+    }
+  }
+
+  depth_image: {
+    type: bool,
+    default_value: true,
+    read_only: true,
+    description: "Publish depth image"
+  }
+
+  color_image: {
+    type: bool,
+    default_value: true,
+    read_only: true,
+    description: "Publish rgb image"
+  }
+
+  point_cloud: {
+    type: bool,
+    default_value: true,
+    read_only: true,
+    description: "Publish Point Cloud"
+  }
+  # 2026-03-30: Added show_camera_window parameter to control camera popup visibility (added by mudo-simulation)
+  show_camera_window: {
+    type: bool,
+    default_value: false,
+    read_only: true,
+    description: "Show camera window popup (GLFW). Set to false to disable camera display windows."
+  }

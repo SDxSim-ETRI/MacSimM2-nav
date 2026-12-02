@@ -1,0 +1,7 @@
+# body의 현재 world 자세/속도를 읽는다. 어느 body든 가능하다 (로봇 링크 포함).
+string name
+---
+std_msgs/Header header      # stamp = 시뮬레이션 시각, frame_id = world
+BodyState state
+bool success
+string message

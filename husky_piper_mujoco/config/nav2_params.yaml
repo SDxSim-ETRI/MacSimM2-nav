@@ -1,0 +1,445 @@
+amcl:
+  ros__parameters:
+    use_sim_time: True
+    alpha1: 0.2
+    alpha2: 0.2
+    alpha3: 0.2
+    alpha4: 0.2
+    alpha5: 0.2
+    base_frame_id: "base_footprint"
+    beam_skip_distance: 0.5
+    beam_skip_error_threshold: 0.9
+    beam_skip_threshold: 0.3
+    do_beamskip: false
+    global_frame_id: "map"
+    lambda_short: 0.1
+    laser_likelihood_max_dist: 2.0
+    laser_max_range: 10.0
+    laser_min_range: 0.5
+    laser_model_type: "likelihood_field"
+    max_beams: 60
+    max_particles: 2000
+    min_particles: 500
+    odom_frame_id: "odom"
+    pf_err: 0.05
+    pf_z: 0.99
+    recovery_alpha_fast: 0.0
+    recovery_alpha_slow: 0.0
+    resample_interval: 1
+    robot_model_type: "nav2_amcl::DifferentialMotionModel"
+    save_pose_rate: 0.5
+    sigma_hit: 0.2
+    tf_broadcast: true
+    transform_tolerance: 1.0  # 1.0 -> 0.1 (더 엄격한 변환 허용 오차로 최신 위치 정보 사용하도록)
+    update_min_a: 0.2
+    update_min_d: 0.25
+    z_hit: 0.5
+    z_max: 0.05
+    z_rand: 0.5
+    z_short: 0.05
+    scan_topic: scan
+
+bt_navigator:
+  ros__parameters:
+    use_sim_time: True
+    global_frame: map
+    robot_base_frame: base_footprint
+    odom_topic: /odom
+    bt_loop_duration: 10
+    default_server_timeout: 20
+    wait_for_service_timeout: 1000
+    action_server_result_timeout: 900.0
+    navigators: ["navigate_to_pose", "navigate_through_poses"]
+    navigate_to_pose:
+      plugin: "nav2_bt_navigator/NavigateToPoseNavigator"
+    navigate_through_poses:
+      plugin: "nav2_bt_navigator/NavigateThroughPosesNavigator"
+    plugin_lib_names:
+      - nav2_compute_path_to_pose_action_bt_node
+      - nav2_compute_path_through_poses_action_bt_node
+      - nav2_smooth_path_action_bt_node
+      - nav2_follow_path_action_bt_node
+      - nav2_spin_action_bt_node
+      - nav2_wait_action_bt_node
+      - nav2_assisted_teleop_action_bt_node
+      - nav2_back_up_action_bt_node
+      - nav2_drive_on_heading_bt_node
+      - nav2_clear_costmap_service_bt_node
+      - nav2_is_stuck_condition_bt_node
+      - nav2_goal_reached_condition_bt_node
+      - nav2_goal_updated_condition_bt_node
+      - nav2_globally_updated_goal_condition_bt_node
+      - nav2_is_path_valid_condition_bt_node
+      - nav2_initial_pose_received_condition_bt_node
+      - nav2_reinitialize_global_localization_service_bt_node
+      - nav2_rate_controller_bt_node
+      - nav2_distance_controller_bt_node
+      - nav2_speed_controller_bt_node
+      - nav2_truncate_path_action_bt_node
+      - nav2_truncate_path_local_action_bt_node
+      - nav2_goal_updater_node_bt_node
+      - nav2_recovery_node_bt_node
+      - nav2_pipeline_sequence_bt_node
+      - nav2_round_robin_node_bt_node
+      - nav2_transform_available_condition_bt_node
+      - nav2_time_expired_condition_bt_node
+      - nav2_path_expiring_timer_condition
+      - nav2_distance_traveled_condition_bt_node
+      - nav2_single_trigger_bt_node
+      - nav2_goal_updated_controller_bt_node
+      - nav2_is_battery_low_condition_bt_node
+      - nav2_navigate_through_poses_action_bt_node
+      - nav2_navigate_to_pose_action_bt_node
+      - nav2_remove_passed_goals_action_bt_node
+      - nav2_planner_selector_bt_node
+      - nav2_controller_selector_bt_node
+      - nav2_goal_checker_selector_bt_node
+      - nav2_controller_cancel_bt_node
+      - nav2_path_longer_on_approach_bt_node
+      - nav2_wait_cancel_bt_node
+      - nav2_spin_cancel_bt_node
+      - nav2_back_up_cancel_bt_node
+      - nav2_assisted_teleop_cancel_bt_node
+      - nav2_drive_on_heading_cancel_bt_node
+      - nav2_is_battery_charging_condition_bt_node
+
+controller_server:
+  ros__parameters:
+    use_sim_time: True
+    controller_frequency: 20.0
+    min_x_velocity_threshold: 0.001
+    min_y_velocity_threshold: 0.5
+    min_theta_velocity_threshold: 0.001
+    failure_tolerance: 0.3
+    progress_checker_plugin: "progress_checker"
+    goal_checker_plugins: ["general_goal_checker"]
+    controller_plugins: ["FollowPath"]
+    
+    progress_checker:
+      plugin: "nav2_controller::SimpleProgressChecker"
+      required_movement_radius: 0.3
+      movement_time_allowance: 15.0
+    
+    general_goal_checker:
+      stateful: True
+      plugin: "nav2_controller::SimpleGoalChecker"
+      xy_goal_tolerance: 0.30
+      yaw_goal_tolerance: 0.30
+    
+    FollowPath:
+      plugin: "dwb_core::DWBLocalPlanner"
+      debug_trajectory_details: True
+      min_vel_x: 0.0
+      min_vel_y: 0.0
+      max_vel_x: 0.35      # 0.5 → 0.35 (속도 감소)
+      max_vel_y: 0.0
+      max_vel_theta: 1.0
+      min_speed_xy: 0.0
+      max_speed_xy: 0.35      # 0.5 → 0.35 (속도 감소)
+      min_speed_theta: 0.0
+      acc_lim_x: 2.5
+      acc_lim_y: 0.0
+      acc_lim_theta: 3.2
+      decel_lim_x: -2.5
+      decel_lim_y: 0.0
+      decel_lim_theta: -3.2
+      vx_samples: 20
+      vy_samples: 5
+      vtheta_samples: 20
+      sim_time: 1.7
+      linear_granularity: 0.05
+      angular_granularity: 0.025
+      transform_tolerance: 0.1  # 1.0 -> 0.1 (더 엄격한 변환 허용 오차로 최신 위치 정보 사용하도록)
+      xy_goal_tolerance: 0.25
+      trans_stopped_velocity: 0.25
+      short_circuit_trajectory_evaluation: True
+      stateful: True
+      # ── ObstacleFootprint를 **일부러 넣지 않는다** ─────────────────────────
+      # 한 번 넣었다가 되돌렸다. 이 실내 환경에서는 로봇이 사실상 회전을 못 한다.
+      #
+      # 이유는 nav2 inflation의 의미와 겹치기 때문이다. ObstacleFootprintCritic은
+      # footprint **외곽선** 셀을 검사하고 INSCRIBED_INFLATED(253)를 거부하는데,
+      # InflationLayer는 장애물로부터 **내접반경(0.349 m) 안쪽 전부**를 253으로
+      # 칠한다. 즉 "footprint 외곽선이 장애물에서 0.349 m 떨어져 있어야 한다"가
+      # 되어 물리적 크기 위에 0.349 m를 이중으로 더 요구한다.
+      #
+      # 저장된 아레나 맵(maps/small-house.pgm)으로 실측한 영향:
+      #   제자리 회전 가능 면적   BaseObstacle만 129.1 m²(62.6%)
+      #                          + ObstacleFootprint 48.7 m²(23.6%)
+      #   필요 통로 폭            0.698 m  ->  1.436 m (dining_table 도달 불가)
+      # 회전에는 외접반경까지 얹혀 중심 주변 0.975 m 반경(지름 1.95 m)이
+      # 비어 있어야 한다 -- 가구가 있는 방에서는 거의 성립하지 않는다.
+      #
+      # 가구 끼임의 실제 원인은 크리틱이 아니라 **식탁 상판이 costmap에 없던 것**
+      # 이었고(LiDAR가 0.186 m라 다리만 보인다), 아래 obstacle_layer에 depth
+      # 포인트클라우드를 추가해 해결했다. 다시 넣고 싶다면 그 전에 위 두 수치를
+      # 이 환경에서 다시 재고, footprint_padding/inflation 의미까지 함께 볼 것.
+      critics: ["RotateToGoal", "Oscillation", "BaseObstacle", "GoalAlign", "PathAlign", "PathDist", "GoalDist"]
+      # scale은 **충돌 거부와 무관하다.** 충돌 궤적은 크리틱이 음수 점수를 주어
+      # DWB가 아예 버리므로, scale은 "충돌하지 않는 궤적들 사이에서 여유 있는
+      # 쪽을 얼마나 선호하는가"만 정한다. 0.02는 nav2 upstream 기본값이며 올려도
+      # 안전성이 오르지 않고, 좁은 실내에서 경로 이탈·정지만 늘어난다.
+      BaseObstacle.scale: 0.02
+      PathAlign.scale: 32.0
+      PathAlign.forward_point_distance: 0.1
+      GoalAlign.scale: 24.0
+      GoalAlign.forward_point_distance: 0.1
+      PathDist.scale: 32.0
+      GoalDist.scale: 24.0
+      RotateToGoal.scale: 32.0
+      RotateToGoal.slowing_factor: 5.0
+      RotateToGoal.lookahead_time: -1.0
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      update_frequency: 5.0
+      publish_frequency: 2.0
+      global_frame: odom
+      robot_base_frame: base_footprint
+      use_sim_time: True
+      rolling_window: true
+      width: 5              # 3 → 5 (더 넓은 범위)
+      height: 5             # 3 → 5
+      resolution: 0.05
+      footprint: "[[0.495, 0.349],
+        [0.495, -0.349],
+        [-0.495, -0.349],
+        [-0.495, 0.349]]"
+      footprint_padding: 0.02
+      # robot_radius: 0.22     # 0.6 → 0.50 (실제 로봇 크기에 가깝게, 더 좁은 공간 통과)
+      plugins: ["obstacle_layer", "inflation_layer"]
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        cost_scaling_factor: 5.0   # 3.0 → 5.0 (장애물 근처 비용이 빨리 감쇠해 더 가까이 접근)
+        inflation_radius: 0.6      # 1.0 → 0.6 (물체 접근 거리 단축, 치명 영역은 footprint 내접반경 0.349 그대로)
+        # inflation_radius: 0.55 # 0.8 → 0.55 (더 도전적인 마진, 좁은 공간 통과, 좁은 실내)
+      obstacle_layer:
+        # VoxelLayer(3D)로 바꿨다가 되돌렸다: depth 마크가 LiDAR raytrace에
+        # 지워지지 않게 하려는 시도였는데, 지워지지 않는 것은 노이즈도
+        # 마찬가지라 맵 전체가 stale lethal 마크로 오염되어 planner가 갈 곳이
+        # 없어졌다(실측 스크린샷으로 확인). 2D ObstacleLayer의 "LiDAR가 depth
+        # 마크를 지울 수 있다"는 성질은 상판 재마킹(카메라 25Hz)이 상쇄한다.
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: True
+        # ── scan 하나만으로는 식탁·책상을 볼 수 없다 ────────────────────────
+        # LiDAR는 base_link 기준 높이 0.186 m(husky_piper.urdf)라 얇은 **다리만**
+        # 보이고 상판은 전혀 안 잡힌다. 다리 사이 1 m 넘는 틈이 자유공간으로
+        # 남아서 Nav2가 폭 0.70 m 로봇을 그 아래로 보내고, 바퀴는 실제로
+        # 들어가는데 상판에 걸려 빠져나오지 못했다.
+        #
+        # 팔을 접어 피하는 것도 불가능하다 -- 관절공간 전수 탐색 결과 상판
+        # 0.75 m 아래로 접히는 자세는 팔이 앞으로 1.06 m 뻗어 바닥에 닿는 것
+        # 하나뿐이고, footprint(±0.495 m) 안에 머무는 해는 없다. 팔 최고 높이는
+        # observe 0.848 / home 0.877 / carry 0.910 m다. 즉 **들어가면 안 된다.**
+        # 그래서 depth 포인트클라우드를 관측 소스로 추가해 상판을 장애물로 만든다.
+        observation_sources: scan pointcloud
+        scan:
+          topic: /scan
+          max_obstacle_height: 2.0
+          clearing: True
+          marking: True
+          data_type: "LaserScan"
+          # raytrace_max_range: 10.0
+          # raytrace_min_range: 0.0
+          # obstacle_max_range: 9.5
+          # obstacle_min_range: 0.0
+          raytrace_max_range: 4.0
+          raytrace_min_range: 0.0
+          obstacle_max_range: 4.0
+          obstacle_min_range: 0.0
+        pointcloud:
+          topic: /frame_camera/depth/points
+          data_type: "PointCloud2"
+          marking: True
+          clearing: True
+          # **min_obstacle_height가 결정적이다.** 메인 카메라는 12.7도 아래를 보므로
+          # 시야의 대부분이 바닥이다. 이 필터가 없으면 바닥 점이 전부 장애물로
+          # 마킹되어 로봇이 자기 앞이 막힌 줄 안다. 0.10 m면 바닥은 빠지고
+          # 식탁 상판(0.75 m)·의자·서랍은 잡힌다.
+          min_obstacle_height: 0.10
+          max_obstacle_height: 1.60
+          # depth 신뢰 구간으로 제한한다. 멀리까지 쓰면 depth 노이즈가 costmap에
+          # 흩뿌려진다(RViz에서 보이던 점 구름).
+          obstacle_min_range: 0.30
+          obstacle_max_range: 3.00
+          raytrace_min_range: 0.0
+          raytrace_max_range: 3.50
+      always_send_full_costmap: True
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      update_frequency: 1.0  # 1.0 -> 5.0 (더 빠른 업데이트로 최신 맵 정보 반영)
+      # publish_frequency: 1.0
+      publish_frequency: 1.0
+      global_frame: map
+      robot_base_frame: base_footprint
+      use_sim_time: True
+      footprint: "[[0.495, 0.349],
+        [0.495, -0.349],
+        [-0.495, -0.349],
+        [-0.495, 0.349]]"
+      footprint_padding: 0.02
+      # robot_radius: 0.22     # 0.6 → 0.50 (실제 로봇 크기에 가깝게)
+      resolution: 0.05
+      track_unknown_space: true
+      # For SLAM mode, use rolling window that follows the robot
+      rolling_window: true
+      width: 50
+      height: 50
+      plugins: ["static_layer", "obstacle_layer", "inflation_layer"]
+      # plugins: ["obstacle_layer", "inflation_layer"]
+      obstacle_layer:
+        # VoxelLayer(3D)로 바꿨다가 되돌렸다: depth 마크가 LiDAR raytrace에
+        # 지워지지 않게 하려는 시도였는데, 지워지지 않는 것은 노이즈도
+        # 마찬가지라 맵 전체가 stale lethal 마크로 오염되어 planner가 갈 곳이
+        # 없어졌다(실측 스크린샷으로 확인). 2D ObstacleLayer의 "LiDAR가 depth
+        # 마크를 지울 수 있다"는 성질은 상판 재마킹(카메라 25Hz)이 상쇄한다.
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: True
+        # ── scan 하나만으로는 식탁·책상을 볼 수 없다 ────────────────────────
+        # LiDAR는 base_link 기준 높이 0.186 m(husky_piper.urdf)라 얇은 **다리만**
+        # 보이고 상판은 전혀 안 잡힌다. 다리 사이 1 m 넘는 틈이 자유공간으로
+        # 남아서 Nav2가 폭 0.70 m 로봇을 그 아래로 보내고, 바퀴는 실제로
+        # 들어가는데 상판에 걸려 빠져나오지 못했다.
+        #
+        # 팔을 접어 피하는 것도 불가능하다 -- 관절공간 전수 탐색 결과 상판
+        # 0.75 m 아래로 접히는 자세는 팔이 앞으로 1.06 m 뻗어 바닥에 닿는 것
+        # 하나뿐이고, footprint(±0.495 m) 안에 머무는 해는 없다. 팔 최고 높이는
+        # observe 0.848 / home 0.877 / carry 0.910 m다. 즉 **들어가면 안 된다.**
+        # 그래서 depth 포인트클라우드를 관측 소스로 추가해 상판을 장애물로 만든다.
+        observation_sources: scan pointcloud
+        scan:
+          topic: /scan
+          max_obstacle_height: 2.0
+          clearing: True
+          marking: True
+          data_type: "LaserScan"
+          # raytrace_max_range: 10.0
+          # raytrace_min_range: 0.0
+          # obstacle_max_range: 9.5
+          # obstacle_min_range: 0.0
+          raytrace_max_range: 4.0
+          raytrace_min_range: 0.0
+          obstacle_max_range: 4.0
+          obstacle_min_range: 0.0
+        pointcloud:
+          topic: /frame_camera/depth/points
+          data_type: "PointCloud2"
+          marking: True
+          clearing: True
+          # **min_obstacle_height가 결정적이다.** 메인 카메라는 12.7도 아래를 보므로
+          # 시야의 대부분이 바닥이다. 이 필터가 없으면 바닥 점이 전부 장애물로
+          # 마킹되어 로봇이 자기 앞이 막힌 줄 안다. 0.10 m면 바닥은 빠지고
+          # 식탁 상판(0.75 m)·의자·서랍은 잡힌다.
+          min_obstacle_height: 0.10
+          max_obstacle_height: 1.60
+          # depth 신뢰 구간으로 제한한다. 멀리까지 쓰면 depth 노이즈가 costmap에
+          # 흩뿌려진다(RViz에서 보이던 점 구름).
+          obstacle_min_range: 0.30
+          obstacle_max_range: 3.00
+          raytrace_min_range: 0.0
+          raytrace_max_range: 3.50
+      static_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
+        map_subscribe_transient_local: True
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        cost_scaling_factor: 5.0   # 3.0 → 5.0 (장애물 근처 비용이 빨리 감쇠해 더 가까이 접근)
+        inflation_radius: 0.6      # 1.0 → 0.6 (물체 접근 거리 단축, 치명 영역은 footprint 내접반경 0.349 그대로)
+        # inflation_radius: 0.55  # 0.8 → 0.55 (더 도전적인 마진, 좁은 공간 통과, 좁은 실내)
+      always_send_full_costmap: True
+
+map_server:
+  ros__parameters:
+    use_sim_time: True
+    yaml_filename: ""
+
+map_saver:
+  ros__parameters:
+    use_sim_time: True
+    save_map_timeout: 5.0
+    free_thresh_default: 0.25
+    occupied_thresh_default: 0.65
+    map_subscribe_transient_local: True
+
+planner_server:
+  ros__parameters:
+    expected_planner_frequency: 20.0
+    use_sim_time: True
+    planner_plugins: ["GridBased"]
+    GridBased:
+      plugin: "nav2_navfn_planner/NavfnPlanner"
+      tolerance: 0.5
+      use_astar: false
+      allow_unknown: true
+
+smoother_server:
+  ros__parameters:
+    use_sim_time: True
+    cost_map_topic: local_costmap/costmap_raw          # 내가 추가한 부분: global_costmap → local_costmap (더 빠른 업데이트로 smoother가 최신 정보 반영)
+    footprint_topic: local_costmap/published_footprint # 내가 추가한 부분: global_costmap → local_costmap (smoother가 로봇 주변 정보에 집중하도록)
+    robot_base_frame: base_footprint                    # 수정: base_link → base_footprint    
+    transform_tolerance: 0.1                            # 내가 추가한 부분: 1.0 → 0.1 (더 엄격한 변환 허용 오차로 smoother가 최신 위치 정보 사용하도록)
+    smoother_plugins: ["simple_smoother"]
+    simple_smoother:
+      plugin: "nav2_smoother::SimpleSmoother"
+      tolerance: 1.0e-10
+      max_its: 1000
+      do_refinement: True
+
+behavior_server:
+  ros__parameters:
+    costmap_topic: local_costmap/costmap_raw
+    footprint_topic: local_costmap/published_footprint
+    cycle_frequency: 10.0
+    behavior_plugins: ["spin", "backup", "drive_on_heading", "assisted_teleop", "wait"]
+    spin:
+      plugin: "nav2_behaviors/Spin"
+    backup:
+      plugin: "nav2_behaviors/BackUp"
+    drive_on_heading:
+      plugin: "nav2_behaviors/DriveOnHeading"
+    wait:
+      plugin: "nav2_behaviors/Wait"
+    assisted_teleop:
+      plugin: "nav2_behaviors/AssistedTeleop"
+    global_frame: odom
+    robot_base_frame: base_footprint
+    transform_tolerance: 0.1
+    use_sim_time: true
+    simulate_ahead_time: 2.0
+    max_rotational_vel: 1.0
+    min_rotational_vel: 0.4
+    rotational_acc_lim: 3.2
+
+robot_state_publisher:
+  ros__parameters:
+    use_sim_time: True
+
+waypoint_follower:
+  ros__parameters:
+    use_sim_time: True
+    loop_rate: 20
+    stop_on_failure: false
+    waypoint_task_executor_plugin: "wait_at_waypoint"
+    wait_at_waypoint:
+      plugin: "nav2_waypoint_follower::WaitAtWaypoint"
+      enabled: True
+      waypoint_pause_duration: 200
+
+velocity_smoother:
+  ros__parameters:
+    use_sim_time: True
+    smoothing_frequency: 20.0
+    scale_velocities: False
+    feedback: "OPEN_LOOP"
+    max_velocity: [0.5, 0.0, 1.0]
+    min_velocity: [-0.5, 0.0, -1.0]
+    max_accel: [2.5, 0.0, 3.2]
+    max_decel: [-2.5, 0.0, -3.2]
+    odom_topic: "odom"
+    odom_duration: 0.1
+    deadband_velocity: [0.0, 0.0, 0.0]
+    velocity_timeout: 1.0

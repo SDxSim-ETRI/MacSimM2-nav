@@ -1,0 +1,120 @@
+controller_manager:
+  ros__parameters:
+    use_sim_time: true
+    update_rate: 500  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    
+    piper_joint_trajectory_controller:
+      type: "joint_trajectory_controller/JointTrajectoryController"
+    # gripper_position_controller:
+    #   type: "joint_trajectory_controller/JointTrajectoryController"
+    husky_position_controller:
+      type: "joint_trajectory_controller/JointTrajectoryController"
+    
+    diff_drive_controller:
+      type: "diff_drive_controller/DiffDriveController"
+
+piper_joint_trajectory_controller:
+  ros__parameters:
+    use_sim_time: true
+    joints:
+        - joint1
+        - joint2
+        - joint3
+        - joint4
+        - joint5
+        - joint6
+        - joint7
+    command_interfaces:
+      - position
+      - velocity
+
+    state_interfaces:
+      - position
+      # - velocity
+    
+    allow_nonzero_velocity_at_trajectory_end: false
+
+husky_position_controller:
+  ros__parameters:
+    joints:
+        - front_left_wheel
+        - front_right_wheel
+        - rear_left_wheel
+        - rear_right_wheel
+    command_interfaces:
+      - position
+      - velocity
+
+    state_interfaces:
+      - position
+      - velocity
+    
+    allow_nonzero_velocity_at_trajectory_end: false
+
+diff_drive_controller:
+  ros__parameters:
+    use_sim_time: true
+    # Wheel configuration (also define joints for ros2_control interface generation)
+    joints:
+        - front_left_wheel
+        - front_right_wheel
+        - rear_left_wheel
+        - rear_right_wheel
+    command_interfaces:
+      - velocity
+    state_interfaces:
+      - position
+      - velocity
+    
+    left_wheel_names: ["front_left_wheel", "rear_left_wheel"]
+    right_wheel_names: ["front_right_wheel", "rear_right_wheel"]
+    
+    wheel_separation: 0.5708  # Distance between left and right wheels (m) - from MJCF: 0.2854*2
+    wheel_radius: 0.1651     # Wheel radius (m)
+    
+    # Command and state interfaces
+    # wheel_separation_multiplier: 2.8   # ← 현재 1.0, 스키드 스티어 보정용으로 증가
+    wheel_separation_multiplier: 2.5   # 슬립 계수 0.5 보정 → MuJoCo ≈ RViz:
+    left_wheel_radius_multiplier: 1.0
+    right_wheel_radius_multiplier: 1.0
+    
+    # Topic configuration
+    publish_rate: 50.0
+    use_stamped_vel: false
+    
+    # Odometry configuration
+    odom_frame_id: odom
+    base_frame_id: base_link
+    pose_covariance_diagonal: [0.001, 0.001, 0.001, 0.001, 0.001, 0.01]
+    twist_covariance_diagonal: [0.001, 0.001, 0.001, 0.001, 0.001, 0.01]
+    
+    # Publishing TF
+    # false: odom->base_link TF는 robot_localization EKF가 발행한다.
+    # diff_drive는 /diff_drive_controller/odom 토픽(원시 바퀴 오도메트리)만 발행하고,
+    # EKF가 이를 IMU 자이로와 융합해 최종 odom->base_link TF를 낸다.
+    # (둘 다 켜면 TF 중복 발행 충돌)
+    enable_odom_tf: false
+    
+    # Velocity limits
+    linear:
+      x:
+        has_velocity_limits: true
+        has_acceleration_limits: true
+        has_jerk_limits: false
+        max_velocity: 1.0           # m/s
+        min_velocity: -1.0          # m/s
+        max_acceleration: 3.0       # m/s^2
+        min_acceleration: -3.0      # m/s^2
+    
+    angular:
+      z:
+        has_velocity_limits: true
+        has_acceleration_limits: true
+        has_jerk_limits: false
+        max_velocity: 2.0           # rad/s
+        min_velocity: -2.0          # rad/s
+        max_acceleration: 6.0       # rad/s^2
+        min_acceleration: -6.0      # rad/s^2
