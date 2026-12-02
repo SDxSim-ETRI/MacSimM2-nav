@@ -2,6 +2,10 @@
 
 MuJoCo로 시뮬레이션되는 **Husky A300 이동 베이스 + AgileX Piper 6-DOF 로봇팔**을 AWS RoboMaker small-house 실내 환경에 스폰하고, `ros2_control` 위에서 **키보드 teleop**과 **SLAM + Nav2 자율주행**을 실행하는 ROS 2 Humble 워크스페이스입니다.
 
+![SLAM 맵을 그리면서 Nav2 목표 지점으로 주행하는 모습](husky_piper_mujoco/media/sample_goto.gif)
+
+*왼쪽: RViz에서 SLAM으로 맵 작성과 경로 계획 · 오른쪽: MuJoCo 시뮬레이션에서 small-house를 주행하는 Husky A300 + Piper*
+
 ## 구성
 
 | 패키지 | 역할 |
