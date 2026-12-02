@@ -36,8 +36,8 @@ setup(
     ] + get_entity_data_files(),
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='hoya',
-    maintainer_email='hoya@todo.todo',
+    maintainer='greatk-gndr',
+    maintainer_email='sholee44@gmail.com',
     description='MuJoCo simulation of Husky A300 + AgileX Piper with ros2_control, teleop, SLAM and Nav2 (small-house world)',
     license='MIT',
     extras_require={

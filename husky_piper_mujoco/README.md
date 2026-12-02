@@ -237,7 +237,7 @@ ros2 service call /controller_manager/switch_controller \
 
 ## 유지보수
 
-유지보수: hoya
+유지보수: greatk-gndr
 
 ## 버전 기록
 

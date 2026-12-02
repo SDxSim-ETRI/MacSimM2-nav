@@ -9,7 +9,7 @@
     그리고 SceneStatePublisher가 렌더러 동기화용으로 발행하는 씬 스키마/상태(SceneSchema / SceneState).
     시뮬레이터 자체와 무관한 순수 인터페이스 패키지다.
   </description>
-  <maintainer email="sholee@etri.re.kr">SHO.LEE</maintainer>
+  <maintainer email="sholee44@gmail.com">greatk-gndr</maintainer>
   <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

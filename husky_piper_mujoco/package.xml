@@ -4,7 +4,7 @@
   <name>husky_piper_mujoco</name>
   <version>0.0.0</version>
   <description>MuJoCo simulation of Husky A300 + AgileX Piper with ros2_control, teleop, SLAM and Nav2 (small-house world)</description>
-  <maintainer email="hoya@todo.todo">hoya</maintainer>
+  <maintainer email="sholee44@gmail.com">greatk-gndr</maintainer>
   <license>MIT</license>
 
   <depend>rclpy</depend>
