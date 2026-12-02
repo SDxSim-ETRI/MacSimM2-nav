@@ -1,10 +1,32 @@
 # MacSimM2-nav
 
-MuJoCo로 시뮬레이션되는 **Husky A300 이동 베이스 + AgileX Piper 6-DOF 로봇팔**을 AWS RoboMaker small-house 실내 환경에 스폰하고, `ros2_control` 위에서 **키보드 teleop**과 **SLAM + Nav2 자율주행**을 실행하는 ROS 2 Humble 워크스페이스입니다.
+**MuJoCo based Actuation & Control Simulator for SDx — Mobile Manipulator**
+
+> **MacSim** — **M**uJoCo based **A**ctuation & **C**ontrol **Sim**ulator for SDx.
+> MuJoCo 물리 엔진 위에서 구동·제어를 다루는 시뮬레이터이며, SDx(Software-Defined everything)
+> 관점의 소프트웨어 정의 로보틱스를 지향합니다.
+> **M2** — **M**obile **M**anipulator. 대상 플랫폼이 이동 베이스 + 로봇팔임을 나타냅니다.
+
+MuJoCo로 시뮬레이션되는 **Husky A300 이동 베이스 + AgileX Piper 6-DOF 로봇팔**을 AWS RoboMaker small-house 실내 환경에 스폰하고, `ros2_control` 위에서 **키보드 teleop**과 **SLAM + Nav2 자율주행**을 실행하는 ROS 2 Humble 워크스페이스입니다(자연어 미션을 LLM으로 계획+실행 및 카메라 영상을 YOLO/VLM으로 해석하는 패키지는 이 패키지에서 제외).
 
 ![SLAM 맵을 그리면서 Nav2 목표 지점으로 주행하는 모습](husky_piper_mujoco/media/sample_goto.gif)
 
-*왼쪽: RViz에서 SLAM으로 맵 작성과 경로 계획 · 오른쪽: MuJoCo 시뮬레이션에서 small-house를 주행하는 Husky A300 + Piper*
+> 왼쪽: RViz에서 SLAM으로 맵 작성과 경로 계획 · 오른쪽: MuJoCo 시뮬레이션에서 small-house를 주행하는 Husky A300 + Piper
+
+---
+
+## 주요 기능
+
+| 영역 | 내용 | 적용 여부 |
+|------|------|------|
+| **로봇** | Husky-A300 4WD 스키드 스티어 베이스 + Piper 6-DOF 팔 + 2-DOF 그리퍼 | Y |
+| **물리** | MuJoCo 3.2.7, `simulation_frequency: 500Hz`, `real_time_factor: 1.0` | Y |
+| **제어** | `ros2_control` (`diff_drive_controller`, `joint_trajectory_controller`) | Y |
+| **센서** | 2D LiDAR, RGB-D 카메라 3대, IMU, joint state (+ 렌더러 동기화용 `/mujoco/scene_state` body world 자세 60Hz, `/mujoco/joint_qpos` 100Hz) | Y |
+| **내비게이션** | Nav2 + SLAM Toolbox(온라인 맵핑) 또는 AMCL(저장된 맵) + `robot_localization` EKF | Y |
+| **미션 실행** | 자연어 미션 → LLM 플래너 → unit action 시퀀스(`navigate_to`, `find`, `pick`, `place`, `wait`, `report`) | `N` |
+| **카메라 인지** | YOLO 객체 탐지(`yolo26m.pt`) + VLM 장면 설명/VQA(`qwen2.5vl:7b`)를 토픽으로 발행 | `N` |
+| **환경** | AWS RoboMaker small house | Y |
 
 ## 구성
 
